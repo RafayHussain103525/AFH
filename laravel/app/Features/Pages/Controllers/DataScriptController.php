@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 
 /**
  * Returns the dynamic data layer as JavaScript (window.NEWS from the database).
- * Static dossier facts (doctors, specialities, stats) stay in js/data.js.
  */
 class DataScriptController extends Controller
 {

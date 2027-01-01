@@ -139,7 +139,7 @@
     const norm = (s) => s.toLowerCase().replace(/\s+/g, " ");
     const render = (items) => {
       if (!items.length) {
-        searchBox.innerHTML = `<div class="r-empty">No match. Try “cardiology”, “dialysis”, “emergency” or call ${window.AFH?.phone || "042-35459806"}.</div>`;
+        searchBox.innerHTML = `<div class="r-empty">No match. Try “cardiology”, “dialysis”, “emergency” or call 042-35459806.</div>`;
       } else {
         searchBox.innerHTML = items
           .slice(0, 7)
@@ -246,7 +246,7 @@
               <a href="appointments.html?doctor=${encodeURIComponent(d.name)}">Request ${icon("i-arrow")}</a>
             </div>
           </article>`).join("")
-        : `<div class="empty-state" style="grid-column:1/-1">No consultant matches that search. Call ${window.AFH.phone} and our team will guide you.</div>`;
+        : `<div class="empty-state" style="grid-column:1/-1">No consultant matches that search. Call 042-35459806 and our team will guide you.</div>`;
     };
     const input = $("#doctor-search");
     if (input) {
@@ -452,7 +452,7 @@
       </div>
 
       <div class="chat-cta-row">
-        <a href="tel:+924235459806"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-phone"></use></svg> ${window.AFH?.phone || "042-35459806"}</a>
+        <a href="tel:+924235459806"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-phone"></use></svg> 042-35459806</a>
         <a href="appointments.html"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-calendar"></use></svg> Book OPD</a>
       </div>
 
@@ -464,7 +464,7 @@
             <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-send"></use></svg>
           </button>
         </div>
-        <p class="chat-disclaimer">Not a doctor — for emergencies call <a href="tel:1122">1122</a> or ${window.AFH?.phone || "042-35459806"}.</p>
+        <p class="chat-disclaimer">Not a doctor — for emergencies call <a href="tel:1122">1122</a> or 042-35459806.</p>
       </form>
     </section>`;
   document.body.appendChild(wrap);
@@ -624,11 +624,6 @@
             if (!started) { setTyping(false); body.appendChild(bubbleEl); started = true; }
             if (payload.message && payload.message.length > text.length) text = payload.message;
             paint();
-          } else if (ev[1] === "judge" && payload && payload.overall) {
-            const badge = document.createElement("div");
-            badge.className = "judge";
-            badge.innerHTML = `<i></i> Quality check ${Math.round(payload.overall * 10) / 10}/10`;
-            bubble.appendChild(badge);
           } else if (ev[1] === "error") {
             if (!started) { setTyping(false); body.appendChild(bubbleEl); started = true; }
             text = payload.message || "Something went wrong. Please call us.";
@@ -644,7 +639,7 @@
     } catch (err) {
       setTyping(false);
       if (!started) body.appendChild(bubbleEl);
-      bubble.innerHTML = markdown(`I'm having trouble connecting right now. Please call **${window.AFH?.phone || "042-35459806"}** or use the [appointment form](appointments.html).`);
+      bubble.innerHTML = markdown(`I'm having trouble connecting right now. Please call **042-35459806** or use the [appointment form](appointments.html).`);
     } finally {
       setTyping(false);
       busy = false;
