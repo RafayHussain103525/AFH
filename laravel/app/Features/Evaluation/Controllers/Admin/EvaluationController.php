@@ -22,9 +22,11 @@ class EvaluationController extends Controller
     {
         $latest = $report->latestRun();
         $live = $report->liveJudged();
+        $running = ($latest && $latest->status === 'running') || $report->evaluationPending();
 
         return view('admin.evaluation', [
             'latest' => $latest,
+            'running' => $running,
             'results' => $report->resultsFor($latest),
             'history' => $report->history(),
             'live' => $live['rows'],

@@ -3,14 +3,13 @@
 @section('heading', 'AI accuracy evaluation')
 @section('sub', 'A fixed set of questions is sent to Fatima Care AI. Each answer is checked for the expected facts and scored by an LLM judge. LangSmith records the same runs when an API key is set.')
 
-@section('content')
-@php
-  $running = $latest && $latest->status === 'running';
-@endphp
-
+@section('head')
 @if ($running)
   <meta http-equiv="refresh" content="5">
 @endif
+@endsection
+
+@section('content')
 
 <div class="panel">
   <div class="panel-head">

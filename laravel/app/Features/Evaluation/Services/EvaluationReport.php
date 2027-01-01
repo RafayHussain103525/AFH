@@ -13,6 +13,15 @@ class EvaluationReport
         return DB::table('eval_runs')->orderByDesc('started_at')->orderByDesc('id')->first();
     }
 
+    /** True when an evaluation job is queued, running or waiting for retry. */
+    public function evaluationPending(): bool
+    {
+        return DB::table('worker_jobs')
+            ->where('type', 'evaluation')
+            ->whereIn('status', ['queued', 'running', 'retry'])
+            ->exists();
+    }
+
     public function resultsFor(?object $run): Collection
     {
         return $run
