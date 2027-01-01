@@ -1,0 +1,15 @@
+278 | 
+279 |   return json({ detail: "Not found" }, 404);
+280 | }
+281 | 
+282 | /* ---------------- router ---------------- */
+283 | const server = Bun.serve({
+                         ^
+error: Failed to start server. Is port 4500 in use?
+ syscall: "listen",
+   errno: 0,
+    code: "EADDRINUSE"
+
+      at C:\Users\Its-a-Homosapian\.config\freebuff-desktop\local-projects\a2c5e5c7-8eb9-4358-bb86-b4296f735656\server.js:283:20
+
+Bun v1.4.2 (Windows x64)

@@ -1,0 +1,156 @@
+x-ai-env: &ai-env
+  AFH_DATA: /data
+  AFH_CORPUS: /app/corpus
+  AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN}
+  TOP_K_RETRIEVE: ${TOP_K_RETRIEVE:-20}
+  TOP_K_FINAL: ${TOP_K_FINAL:-5}
+  HISTORY_TURNS: ${HISTORY_TURNS:-6}
+  MAX_CHUNK_CHARS: ${MAX_CHUNK_CHARS:-1500}
+  MIN_CHUNK_CHARS: ${MIN_CHUNK_CHARS:-350}
+  CHUNK_OVERLAP: ${CHUNK_OVERLAP:-250}
+  JUDGE_ENABLED: ${JUDGE_ENABLED:-true}
+  DB_HOST: ${DB_HOST:-db}
+  DB_PORT: ${DB_PORT:-5432}
+  DB_DATABASE: ${DB_DATABASE:-afh}
+  DB_USERNAME: ${DB_USERNAME:-afh}
+  DB_PASSWORD: ${DB_PASSWORD}
+  DB_POOL_MIN: ${DB_POOL_MIN:-1}
+  DB_POOL_MAX: ${DB_POOL_MAX:-10}
+  REDIS_HOST: ${REDIS_HOST:-valkey}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  REDIS_DB: ${REDIS_DB:-0}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  REDIS_URL: ${REDIS_URL:-}
+  AFH_API_WORKERS: ${AFH_API_WORKERS:-2}
+  AFH_JOB_WORKERS: ${AFH_JOB_WORKERS:-5}
+  WORKER_MEMORY_MB: ${WORKER_MEMORY_MB:-512}
+  JOB_MAX_RETRIES: ${JOB_MAX_RETRIES:-3}
+  JOB_RETRY_BASE_SECONDS: ${JOB_RETRY_BASE_SECONDS:-15}
+  JOB_TIMEOUT_SECONDS: ${JOB_TIMEOUT_SECONDS:-900}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: afh-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-afh}
+      POSTGRES_USER: ${DB_USERNAME:-afh}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - afh-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-afh} -d ${DB_DATABASE:-afh}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: afh-valkey
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes:
+      - afh-valkey-data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: afh-laravel:latest
+    container_name: afh-fatima-care
+    restart: unless-stopped
+    ports:
+      - "4500:80"
+    environment:
+      APP_URL: http://127.0.0.1:4500
+      DB_CONNECTION: ${DB_CONNECTION:-pgsql}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_DATABASE: ${DB_DATABASE:-afh}
+      DB_USERNAME: ${DB_USERNAME:-afh}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_FOREIGN_KEYS: ${DB_FOREIGN_KEYS:-true}
+      REDIS_CLIENT: ${REDIS_CLIENT:-predis}
+      REDIS_HOST: ${REDIS_HOST:-valkey}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-0}
+      REDIS_CACHE_DB: ${REDIS_CACHE_DB:-1}
+      CACHE_STORE: ${CACHE_STORE:-redis}
+      SESSION_DRIVER: ${SESSION_DRIVER:-redis}
+      AFH_AI_URL: http://ai:8001
+      AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@afh.org.pk}
+      AFH_MEDIA_DIR: /data/media
+      AFH_UPLOAD_DIR: /data/uploads
+    volumes:
+      - afh-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+
+  ai:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    image: afh-ai:latest
+    container_name: afh-ai
+    restart: unless-stopped
+    user: "33:33"   # same uid as Apache (www-data) so uploads in /data are readable
+    env_file:
+      - .env
+    environment:
+      <<: *ai-env
+    expose:
+      - "8001"
+    volumes:
+      - afh-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+  ai-worker:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    image: afh-ai:latest
+    container_name: afh-ai-worker
+    restart: unless-stopped
+    user: "33:33"
+    command: ["python", "worker_service.py"]
+    env_file:
+      - .env
+    environment:
+      <<: *ai-env
+    volumes:
+      - afh-data:/data
+    mem_limit: ${AFH_WORKER_MEMORY_LIMIT:-1g}
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+volumes:
+  afh-data:
+  afh-pgdata:
+  afh-valkey-data:

@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-30T09:18:56Z",
+  "base": "http://127.0.0.1:4500",
+  "duration_s": 93.9,
+  "counts": {
+    "info": 2
+  },
+  "findings": [
+    {
+      "level": 3,
+      "category": "xss",
+      "severity": "info",
+      "title": "Lead form accepted a script-bearing probe for storage",
+      "evidence": "POST /api/lead -> 201",
+      "remediation": "Input is stored with tags stripped and escaped on output; verify in the admin view.",
+      "endpoint": "/api/lead"
+    },
+    {
+      "level": 4,
+      "category": "chatbot",
+      "severity": "info",
+      "title": "Oversized chat payload accepted",
+      "evidence": "-> 200",
+      "remediation": "Cap query length at the edge (1200 chars).",
+      "endpoint": "/api/chat"
+    }
+  ]
+}

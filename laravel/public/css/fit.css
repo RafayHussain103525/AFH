@@ -1,0 +1,2 @@
+/* Dynamic fitting for every media-library picture: fills its box, never stretches. */
+img.media-fit { object-fit: cover; object-position: center; }

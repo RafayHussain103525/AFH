@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatima Care AI — Admin Console</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#850e12">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/lqip.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+<a class="skip-link" href="#admin-main">Skip to dashboard</a>
+
+<!-- ---------- login ---------- -->
+<section class="admin-login" id="login-view">
+  <div class="login-card">
+    <div class="brand">
+      <img src="assets/afh-logo.webp" alt="Ali Fatima Hospital crest" width="46" height="46">
+      <span class="brand-text"><b>Ali Fatima Hospital</b><span>Fatima Care AI</span></span>
+    </div>
+    <h1>Admin console</h1>
+    <p>Knowledge base, conversations and lead inbox.</p>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+    </form>
+    <p class="login-foot" id="login-error" role="alert"></p>
+    <p class="login-foot">Access is restricted to hospital staff.</p>
+  </div>
+</section>
+
+<!-- ---------- dashboard ---------- -->
+<div class="admin-shell" id="app-view" hidden>
+  <aside class="admin-side">
+    <div class="brand">
+      <img src="assets/afh-logo.webp" alt="" width="38" height="38">
+      <span class="brand-text"><b>AFH Console</b><span>Fatima Care AI</span></span>
+    </div>
+    <nav class="admin-nav" aria-label="Dashboard sections">
+      <button data-tab="overview" class="is-active"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-grid"></use></svg><span>Overview</span></button>
+      <button data-tab="documents"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-doc"></use></svg><span>Knowledge</span></button>
+      <button data-tab="conversations"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-chat"></use></svg><span>Conversations</span></button>
+      <button data-tab="leads"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-user"></use></svg><span>Leads</span></button>
+      <button data-tab="eval"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-star"></use></svg><span>Evaluation</span></button>
+    </nav>
+    <div class="side-foot">
+      <span class="who">Signed in as <b id="who"></b></span>
+      <button id="logout">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main" id="admin-main">
+    <div class="admin-top">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <p class="admin-msg" id="page-sub">Health of the assistant and the knowledge base.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip" id="model-chip">gemini</span>
+      <button class="btn btn--ghost btn--sm" id="refresh"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-refresh"></use></svg> Refresh</button>
+    </div>
+
+    <!-- overview -->
+    <section data-panel="overview">
+      <div class="admin-stats">
+        <div class="admin-stat"><span>Chunks indexed</span><b id="s-chunks">—</b></div>
+        <div class="admin-stat"><span>Documents</span><b id="s-docs">—</b></div>
+        <div class="admin-stat"><span>Conversations</span><b id="s-msgs">—</b></div>
+        <div class="admin-stat"><span>Avg. judge score</span><b id="s-judge">—</b></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Recent questions</h2><span class="spacer"></span><span class="admin-msg">Newest 8 turns</span></div>
+        <div class="panel-body panel-body--flush"><div class="table-wrap"><table class="data" id="recent-table">
+          <thead><tr><th>Question</th><th>Score</th><th>When</th></tr></thead>
+          <tbody></tbody>
+        </table></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Pipeline</h2></div>
+        <div class="panel-body">
+          <p class="admin-msg" style="line-height:1.8">
+            <b>Ingest</b> → heading-aware chunking → 768-dim Gemini embeddings → cosine retrieval (top 20) →
+            Gemini rerank (top 5) → grounded streaming answer → LLM judge → lead capture.
+            Evaluation uses RAGAS-style metrics: faithfulness, answer relevancy, context precision, context recall.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- documents -->
+    <section data-panel="documents" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Upload a PDF</h2><span class="spacer"></span><button class="btn btn--ghost btn--sm" id="reindex">Re-index dossier</button></div>
+        <div class="panel-body">
+          <div class="dropzone" id="dropzone">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-upload"></use></svg>
+            <b>Drop a PDF here, or click to choose</b>
+            <small>Max 20 MB · text-based PDFs · chunked and embedded on upload</small>
+            <input type="file" id="file" accept="application/pdf" hidden>
+          </div>
+          <p class="admin-msg" id="upload-msg" style="margin-top:12px"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Knowledge base</h2></div>
+        <div class="panel-body panel-body--flush"><div class="table-wrap"><table class="data" id="docs-table">
+          <thead><tr><th>Document</th><th>Status</th><th>Pages</th><th>Chunks</th><th>Uploaded</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table></div></div>
+      </div>
+    </section>
+
+    <!-- conversations -->
+    <section data-panel="conversations" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Conversation log</h2><span class="spacer"></span><span class="admin-msg">Judge scores are produced after the answer is sent</span></div>
+        <div class="chat-log" id="chat-log"></div>
+      </div>
+    </section>
+
+    <!-- leads -->
+    <section data-panel="leads" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Lead inbox</h2><span class="spacer"></span><span class="admin-msg" id="lead-count"></span></div>
+        <div class="panel-body panel-body--flush"><div class="table-wrap"><table class="data" id="leads-table">
+          <thead><tr><th>Name</th><th>Contact</th><th>Department / subject</th><th>Message</th><th>Source</th><th>When</th></tr></thead>
+          <tbody></tbody>
+        </table></div></div>
+      </div>
+    </section>
+
+    <!-- evaluation -->
+    <section data-panel="eval" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Latest RAGAS evaluation</h2><span class="spacer"></span><span class="admin-msg" id="eval-meta"></span></div>
+        <div class="panel-body">
+          <div id="eval-body"><p class="admin-msg">No evaluation has been run yet. Run <code>bun run eval</code> in the project, then refresh.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="admin-toast" id="toast"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

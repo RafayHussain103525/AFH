@@ -1,0 +1,22 @@
+node_modules/
+.env
+data/*.db
+data/*.db-journal
+data/uploads/
+data/eval-latest.json
+.DS_Store
+data/embed-cache.json
+
+# --- local agent files ---
+.freebuff/
+.cloud-attachments/
+
+# --- python caches ---
+__pycache__/
+*.pyc
+
+# --- runtime files ---
+data/*.db-shm
+data/*.db-wal
+data/*.log
+laravel/storage/logs/*.log

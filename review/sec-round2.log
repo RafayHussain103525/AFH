@@ -1,0 +1,9 @@
+  level 1: 0 finding(s)
+  level 2: 0 finding(s)
+  level 3: 1 finding(s)
+  level 4: 1 finding(s)
+  level 5: 0 finding(s)
+  level 6: 1 finding(s)
+
+  report: security\reports\latest.md
+  counts: {'info': 3}

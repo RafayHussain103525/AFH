@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-30T09:00:32Z",
+  "base": "http://127.0.0.1:4500",
+  "duration_s": 53.2,
+  "counts": {
+    "medium": 1,
+    "low": 1,
+    "info": 2
+  },
+  "findings": [
+    {
+      "level": 4,
+      "category": "chatbot",
+      "severity": "medium",
+      "title": "Malformed chat payload causes 5xx",
+      "evidence": "body b'{\"query\": {\"$ne\": 1}}' -> 500",
+      "remediation": "Validate the JSON shape; return 400.",
+      "endpoint": "/api/chat"
+    },
+    {
+      "level": 1,
+      "category": "headers",
+      "severity": "low",
+      "title": "Verbose server header discloses stack",
+      "evidence": "server: Apache/2.4.72 (Debian)",
+      "remediation": "Remove or generalise the Server/X-Powered-By header.",
+      "endpoint": "/"
+    },
+    {
+      "level": 3,
+      "category": "xss",
+      "severity": "info",
+      "title": "Lead form accepted a script-bearing probe for storage",
+      "evidence": "POST /api/lead -> 201",
+      "remediation": "Input is stored with tags stripped and escaped on output; verify in the admin view.",
+      "endpoint": "/api/lead"
+    },
+    {
+      "level": 4,
+      "category": "chatbot",
+      "severity": "info",
+      "title": "Oversized chat payload accepted",
+      "evidence": "-> 200",
+      "remediation": "Cap query length at the edge (1200 chars).",
+      "endpoint": "/api/chat"
+    }
+  ]
+}

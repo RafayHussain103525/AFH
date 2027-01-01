@@ -1,0 +1,412 @@
+OPEN-SOURCEINTELLIGENCEDOSSIER
+
+Ali Fatima Hospital
+
+Comprehensive open-source intelligence compilation on Ali Fatima Hospital (AFH), Lahore — identity and mission, clinical capacity, departments, governance, the Madinah Foundation ecosystem, academic partnerships, digital footprint and the full source record, assembled from the organization's own channels and publicly available records.
+
+Organizational Intelligence Report · afh.org.pk
+
+Scope: official website capture, parent-foundation records, social channels, public registries and media traces. Facts-only presentation with numbered citations.
+
+COMPILED 16 NOVEMBER 2026 · SOURCES S1–S18# Executive Summary & Key Facts Card
+
+Ali Fatima Hospital (AFH) is a tertiary-care teaching hospital located at Bhobtian Avenue, 9 km Raiwind Road (Bhobtian Chowk), Lahore, Punjab, Pakistan. It operates as a charitable institution under the Madinah Foundation, a Faisalabad-based non-profit approved under Section 47(1)(d) of the Income Tax Ordinance 1979 [S1][S3][S4]. The hospital presents itself as a 24/7, multi-specialty facility serving the underprivileged cross-section of society, and it functions as the attached teaching hospital of Abu Umara Medical & Dental College (AUMDC), a constituent college of Green International University (GIU) [S1][S4][S7].
+
+This dossier consolidates every substantive fact published by the organization's own channels (official website, parent foundation site, YouTube channel, social accounts) together with publicly indexed records (job portals, tender listings, press snippets) as of 16 November 2026. All claims are recorded verbatim with numbered citations; where the organization's own properties disagree (for example, bed capacity is stated as 650, 600 and 500 on three different official pages), every value is preserved and flagged in the discrepancy record in Chapter 10 [S1][S4][S7].
+
+Sections 1-9 profile the hospital: identity and mission, infrastructure, departments, governance and people, regulatory record, the Madinah Foundation ecosystem, academic partnerships, digital footprint, and a contact directory. Chapter 10 and the appendices carry the source record, documented data gaps, a page-by-page website inventory, the full verbatim leadership messages, and reuse notes for retrieval-augmented generation (RAG) and website-building work.
+
+- Field: Common name | Recorded value: Ali Fatima Hospital (AFH); also styled "Ali Fatima Teaching Hospital" [S1][S4]
+- Field: Tagline | Recorded value: "Your Trusted Partner in Healthcare Excellence" [S1]
+- Field: Type | Recorded value: Tertiary-care teaching hospital; charitable institution under Madinah Foundation [S1][S4]
+- Field: Address | Recorded value: Bhobtian Avenue, 9 Km Raiwind Rd, Lahore, Punjab, Pakistan (JSON-LD postal code 42000) [S1][S2]
+- Field: Phone | Recorded value: 042-35459806 (website); +92 42 35459805 (Google listing and career advertisement) [S1][S10][S17]
+- Field: Email | Recorded value: info@afh.org.pk [S1][S5]
+- Field: Hours | Recorded value: Open 24 hours, Monday-Sunday, all day [S5]
+- Field: Languages served | Recorded value: English, Urdu (JSON-LD contactPoint) [S2]
+- Field: Bed capacity (claimed) | Recorded value: 650 beds (AFH website); 600 beds (AUMDC history snippet); 500 beds (Madinah Foundation) [S1][S4][S17]
+- Field: Teaching affiliation | Recorded value: Attached teaching hospital of Abu Umara Medical & Dental College, constituent college of Green International University [S4][S7][S17]- Field: Certifications (claimed) | Recorded value: ISO 9001:2015; PHC; PMDC; CPSP; PNRA; PNC/PNMC; PHOTA; PBTA "A" category [S1][S3]
+- Field: Website | Recorded value: https://afh.org.pk (10 flat pages, Laravel/Cloudflare stack) [S2][S6]
+- Field: Social handles | Recorded value: Facebook, Instagram, LinkedIn, YouTube, Pinterest: @afhpkofficial [S2][S6]
+- Field: Leadership (named) | Recorded value: Mian Muhammad Hanif (Patron in Chief); Muhammad Haider Amin (Chairman); Dr Dimple Mustafa (Medical Superintendent) [S3]
+
+Table 1: Key facts card (all values as published by the cited sources)
+
+# 1. Organizational Profile
+
+Ali Fatima Hospital presents itself as "a trusted name in healthcare, dedicated to transforming lives through innovation, compassion, and excellence" and states that it has been "serving the community for decades" under the Madinah Foundation with the goal "to provide world-class medical care with empathy and integrity" [S1]. The homepage describes the institution as "more than just a healthcare institution - it's a community of care and innovation" that combines "cutting-edge technology with patient-centered care, ensuring the best outcomes from preventive health to advanced medical interventions" [S1]. No specific founding date, inauguration record, or registration number for the hospital itself is published anywhere on the official website; the earliest operational statistics published by the foundation relate to the year 2021 [S4].
+
+Ownership and governance context is consistent across channels: the hospital is a charitable institution "functioning under the auspices of Madina Foundation", and its Medical Superintendent describes it as "a constituent of AUMDC / GIU" [S3][S4]. The About page frames the service model around three numbered pillars - Modern Technology, Professional Doctors, and Affordable Price - and the homepage reinforces four positioning statements: "1K+ Healing Hands", "Renowned Medical Team", "Advanced Healthcare", and "Community services" [S1][S3]. The target population is described by the foundation as "the low socio-economic group in and around Lahore with a population of about 30 million" [S4].
+
+The hospital is committed to provide free of cost medical and health services to the under privileged cross section of the society including consultancy, investigations, diagnoses, treatment, medicines, surgery, (major and minor operations) and hospitalization. [S3]
+
+Our Vision: "Creating a healthier and happier community, we believe in the power of healing, education, and advanced medical practices. As a teaching hospital, we actively contribute to the training and development of the next generation of healthcare professionals, ensuring a legacy of excellence in medical care." [S3]Our Mission: "Our mission is to provide comprehensive, patient-centered care that exceeds expectations and sets new standards in the healthcare industry." [S3]
+
+## Service positioning
+
+The website's "Why Choose Us" copy states that the hospital "has professional doctors who provide low cost 24 hour service" and invites patients to "trust us with your well-being" [S3]. The foundation's profile of the hospital states that its purpose is "to address the needs of the community through providing low-cost health care as well as training facilities for medical and paramedical personnel" [S4]. The contact page adds a service promise: "Ali Fatima Hospital Lahore is here to help you with reliable, compassionate, and timely healthcare. Whether you need medical information, OPD details, emergency support, or guidance for hospital services, our team is always ready to assist you" [S5].
+
+- 650 Beds claimed on AFH website [S1]
+- 24/7 Service availability [S1][S5]
+- 8 Regulatory bodies listed on site [S1]
+- 2021 Year of latest published activity statistics [S4]
+
+# Infrastructure & Clinical Capacity
+
+The foundation's description of the hospital records the clinical infrastructure in detail: "AFH is fully equipped with latest diagnostic and treatment facilities including separate neonatal, surgical and medical intensive care units. We also have state-of-the-art 13 Modular Operation Theaters, Medical Laboratory and Radiology (Ultrasound, Doppler, CT Scan 128 slices, MRI 1.5 tesla and Angio-suite). Highly qualified team of doctors and Nursing / Paramedics is working 24/7 to deliver efficient and effective healthcare facilities" [S4]. The outpatient department is described as housed in "an entirely constructed, centrally air-conditioned structure" with air-conditioned rooms and the necessary medical equipment [S4].
+
+- 13 Modular operation theatres [S4]
+- 3 ICU types: neonatal, surgical, medical [S4]
+- 1.5T MRI field strength [S4]
+- 128 CT slice count [S4]
+
+## Radiology and diagnostics stack
+
+The published diagnostic stack comprises ultrasound, Doppler ultrasonography, a 128-slice CT scanner, a 1.5-tesla MRI unit, and an angiography suite, supported by an on-site medical laboratory [S4]. Licensure for radiation-related services is consistent with the hospital's stated licence from the Pakistan Nuclear Regulatory Authority (PNRA), and blood-bank and transplant capabilities align with its stated Punjab Blood Transfusion Authority "A" category licence and Punjab Human Organ Transplant Authority licence (Chapter 5) [S1][S3].## Activity statistics (year 2021, as published by the foundation)
+
+- Indicator: Total OPD visits | Value: 153,000 | Note: Foundation-published figure
+- Indicator: Total admissions | Value: 10,000 | Note: Foundation-published figure
+- Indicator: Operations / procedures | Value: ~3,200 | Note: Stated as "about 3200/-"
+- Indicator: Daily outdoor patients | Value: >1,100 | Note: With "nearly full occupancy of beds indoors"
+
+Table 2: Published activity statistics for 2021 [S4]
+
+These are the only patient-volume statistics for AFH located in any public source during the capture window; the hospital's own website publishes no statistics, annual report, or financial data [S6]. The foundation notes that "the hospital has accomplished several milestones in the treatment of suffering humanity" and that its consultant and clinical team provides care "24 hours a day, seven days a week" [S4].
+
+# Departments & Services Matrix
+
+The most complete department enumeration for AFH is published on the Madinah Foundation website, which lists the hospital's disciplines under two groups, reproduced verbatim in Tables 3 and 4 [S4]. The hospital's own departments page currently states only that the hospital "offers a wide range of medical departments, so patients can receive all types of treatment under one roof" without naming any department; its department-card section is present in the page template but unpopulated at capture time (Chapter 8) [S6].
+
+- #: 1 | Discipline: General Medicine
+- #: 2 | Discipline: Gastroenterology
+- #: 3 | Discipline: Psychiatry
+- #: 4 | Discipline: Cardiology
+- #: 5 | Discipline: Dermatology
+- #: 6 | Discipline: Nephrology along with Dialysis Unit
+- #: 7 | Discipline: Pulmonology
+- #: 8 | Discipline: Pediatrics
+
+Table 3: Medicine Allied disciplines (verbatim from foundation source) [S4]- #: 1 | Discipline: General Surgery
+- #: 2 | Discipline: Orthopedic
+- #: 3 | Discipline: Urology
+- #: 4 | Discipline: Maxillofacial Surgery
+- #: 5 | Discipline: ENT
+- #: 6 | Discipline: Ophthalmology
+- #: 7 | Discipline: Gynae & Obs
+
+Table 4: Surgery & Allied disciplines (verbatim from foundation source) [S4]
+
+## Additional units and departments documented online
+
+- Unit: Neurosurgery | Public evidence: "The Department of Neurosurgery ALI FATIMA Hospital Lahore started functioning on 13th November 2023. We started OPD and organized the..." (departmental page indexed by search) [S18]
+- Unit: Aesthetic Dermatology Clinic | Public evidence: YouTube video "Aesthetic Dermatology Clinic | Ali Fatima Hospital Lahore" (765 views) [S9]
+- Unit: Dialysis Unit | Public evidence: Listed under Nephrology in foundation discipline list; World Dialysis Day covered by 92HD News at AFH [S4][S9]
+- Unit: Intensive care units | Public evidence: Separate neonatal, surgical and medical ICUs [S4]
+- Unit: Medical Laboratory | Public evidence: Named infrastructure component [S4]
+- Unit: Radiology | Public evidence: Dedicated department; World Radiology Day seminar 2023 with AFH MS as speaker [S4][S9][S8-ref]
+
+Table 5: Units/departments evidenced outside the foundation list
+
+Radiology Day reference: GIU commemorated World Radiology Day on 2023-11-15 with Dr Dimple Mustafa (MS, Ali Fatima Hospital) among participants, per GIU post content captured in [S8].# Governance & People Directory
+
+The official website publishes signed messages from three office-holders, reproduced in full in Appendix B: Mian Muhammad Hanif (Patron in Chief), Muhammad Haider Amin (Chairman), and Dr Dimple Mustafa (Medical Superintendent) [S3]. The same three names constitute the entire named leadership of the hospital in public sources. Mian Muhammad Hanif is separately identified as Patron-in-Chief of the Madinah Foundation and was honored with a Lifetime Achievement Award per a University of Faisalabad news item dated 2025-08-08 [S14]; Muhammad Haider Amin is identified in a hospital Facebook post as "Chairman BOG Green International University Lahore" [S10].
+
+- Name: Mian Muhammad Hanif (SI) | Role: Patron in Chief | Cross-references: Patron-in-Chief, Madinah Foundation; Lifetime Achievement Award (TUF news, 2025-08-08) [S14]
+- Name: Muhammad Haider Amin | Role: Chairman | Cross-references: Chairman BOG, Green International University; present at PMC visit to AFH [S10]; chairman at GIU nursing workshop 2024-05-15 [S8]
+- Name: Dr Dimple Mustafa | Role: Medical Superintendent | Cross-references: Speaker, GIU World Radiology Day seminar (2023-11-15) [S8]; subject of top AFH YouTube video (1.1K views) [S9]
+
+Table 6: Named leadership (official website messages) [S3]
+
+## Clinical staff named in public sources
+
+- Name: Dr. Muhammad Hanan Jamil | Role: Head of Department, Eye / Ophthalmology | Source: AFH YouTube video; referenced in Lahore General Hospital ophthalmology project coverage [S9]
+- Name: Dr. Samar Arfeen | Role: Assistant Professor of Cardiology | Source: AFH YouTube video profile [S9]
+- Name: Dr. Tariq Bhatti | Role: AFH physician (public service message) | Source: AFH YouTube video [S9]
+- Name: Madam Samina | Role: Nursing Superintendent | Source: GIU nursing workshop post [S8]
+
+Table 7: Clinical and nursing staff named online## Academic-side personnel connected to AFH programs
+
+- Name: Prof. Dr. Amir Gilani | Role: Rector, Green International University
+- Name: Ms. Hajra Sarwar | Role: Associate Professor & Principal (GIU School of Nursing)
+- Name: Ms. Alina Hameed | Role: Assistant Professor & Coordinator (GIU School of Nursing)
+- Name: Prof. Dr. Muhammad Afzal | Role: Director QEC, GIU
+- Name: Prof. Dr. Muhammad Sajid | Role: Head of Public Health, GIU
+
+Table 8: GIU / AUMDC personnel appearing in AFH-linked events [S8]
+
+The Medical Superintendent's message characterizes the staffing model as "a highly skilled team of doctors, nurses, paramedics, and support staff" providing "advanced diagnostic, therapeutic, and surgical services across all major specialties and super specialties", and describes the hospital as "a referral centre for complex cases, serving not only our immediate community but also patients from across the region" [S3]. Recruitment advertising (Chapter 8) indicates active hiring across professorial, registrar, nursing, and administrative grades [S10][S12][S13][S15].
+
+# Regulatory & Certification Record
+
+The homepage publishes eight certification and recognition badges, and the Medical Superintendent's message repeats the licensure list with one naming variant (PNMC for the nursing council) [S1][S3]. The bodies listed are described below exactly as the hospital presents them, together with the standard function each authority performs in Pakistan's healthcare regulatory system. The foundation additionally records that "AFH is registered with Punjab Healthcare Commission (PHC) and ISO 9001:2015 certified" [S4].- Body (as printed on site): ISO 9001:2015 | Claim: Certified | Function of the authority: Quality management system certification
+- Body (as printed on site): Punjab Health Care Commission (PHC) | Claim: Licensed | Function of the authority: Provincial healthcare-establishment licensing and enforcement
+- Body (as printed on site): Pakistan Medical & Dental Council (PMDC) | Claim: Recognized | Function of the authority: Regulation of medical and dental practitioners and institutions
+- Body (as printed on site): College of Physicians and Surgeons Pakistan (CPSP) | Claim: Recognized | Function of the authority: Postgraduate medical training (FCPS) accreditation
+- Body (as printed on site): Pakistan Nuclear Regulatory Authority (PNRA) | Claim: Licensed | Function of the authority: Radiation-safety licensing for radiology/nuclear medicine
+- Body (as printed on site): Pakistan Nursing Council (PNC) | Claim: Recognized | Function of the authority: Nursing education and practice regulation (MS message prints "PNMC") [S3]
+- Body (as printed on site): Punjab Human Organ Transplant Authority (PHOTA) | Claim: Licensed | Function of the authority: Oversight of human organ transplant activities
+- Body (as printed on site): Punjab Blood Transfusion Authority (PBTA) | Claim: Licensed, "A Category" | Function of the authority: Blood-bank licensing and transfusion-service oversight
+
+Table 9: Certifications and recognitions as published by AFH [S1][S3]
+
+The PHOTA licence is consistent with the hospital's publicized transplant capability: the AFH YouTube channel carries a video titled "First Kidney Transplant | Ali Fatima Hospital | Medical..." indexed by search [S9]. The CPSP recognition aligns with the hospital's FCPS and MCPS training advertisements (Chapter 8) [S15]. The Medical Superintendent's message adds the academic dimension of the regulatory position: "As a teaching institution, we are constituent of AUMDC /GIU, licenced by Punjab Healthcare Commission, registered by PMDC, PNMC, PNRA, PBTA and other governing bodies like CPSP, nurturing the next generation of medical professionals through robust undergraduate and postgraduate programs" [S3].
+
+# Parent Organization Map - Madinah Foundation
+
+Ali Fatima Hospital is one of the flagship health projects of the Madinah Foundation, a non-profit charity "approved under Section 47(I) (d) of the Income Tax Ordinance 1979, Government of Pakistan" (as printed on the foundation's site; standard citation of the provision is Section 47(1)(d)) [S4]. The foundation states its mission as "alleviation of unemployment and poverty irrespective of religion, cast, color, gender or creed and Provide economic relief and empowerment to the underprivileged cross section of the society", and its vision as giving "back majority of profits from the business to local and regional communities in the form of not for profit projects aimed at the general welfare and uplift, particularly the underprivileged cross section of the society" [S4]. The site header carries the quotation: "The best of people are those that bring the most benefit to the rest of mankind." [S4].- Field: Head office | Value: Gate No 2, University Town, Sargodha Road, Faisalabad, Pakistan
+- Field: Telephone | Value: +92 41 886 9891 - 5
+- Field: Fax | Value: +92 41 886 9899
+- Field: Email | Value: mf@tuf.edu.pk
+- Field: Facebook | Value: facebook.com/madinafoundation.org.pk (search-indexed)
+
+Table 10: Madinah Foundation contact record [S4]
+
+## The foundation ecosystem
+
+- Project: The University of Faisalabad (TUF) | Location: Faisalabad | Key published facts: Launched 2002-03-17; degree-awarding via Punjab Ordinance No LX of 2002; HEC-recognized; foundation states W-4 category and top-3 private-sector HEC ranking (2015); scholarships exceeding PKR 100 million annually
+- Project: Green International University (GIU) | Location: Lahore (Bhobtian Avenue, 9 Km Raiwind Road) | Key published facts: Degree-awarding university recognized by Punjab Government (foundation text); shares campus corridor and leadership with AFH; HEC-recognized per AUMDC [S7]
+- Project: Ali Fatima Teaching Hospital (AFH) | Location: Lahore (9 Km Raiwind Road) | Key published facts: Subject of this dossier; foundation text records 500 beds, PHC registration, ISO 9001:2015
+- Project: Madinah Teaching Hospital (MTH) | Location: Faisalabad | Key published facts: 600 beds; ISO 9001:2015; attached to UMDC and TUF; ~30 years old; 70 consultants and 190 doctors; ~25,000 OPD patients/month; 2,000 treated and ~100 surgeries daily; 87% of OT cases sponsored; prior year: 251,268 patients, 8,628 free surgeries, 12,937 free dialysis patients
+- Project: Madinah Eye Camp | Location: Nationwide | Key published facts: Free eye camps "sponsored by Haji Muhammad Salim sb ... long before the Madinah Foundation was founded"
+- Project: Madinah Medical Center | Location: Faisalabad region | Key published facts: "The second Step in Medical treatment" after the eye camps
+- Project: Scholarship Program | Location: Nationwide | Key published facts: Network of future leaders; scholarship form available on site
+- Project: Disaster & Emergency Relief | Location: Nationwide | Key published facts: Relief activities in recent disaster events
+- Project: Tahuffuz-e-Muqaddas Auraq | Location: Nationwide | Key published facts: Collection of torn sacred scripture pages at designated points
+- Project: Water, Sanitation & Hygiene (WASH) | Location: Nationwide | Key published facts: Clean drinking water and basic sanitation access
+
+Table 11: Madinah Foundation projects documented on its website [S4]
+
+Within this map AFH is the Lahore health flagship: the foundation describes it as a tertiary-care hospital created "to address the needs of the community" on Raiwind Road, affiliated with AUMDC, andcomplementing the older MTH in Faisalabad [S4]. The MTH free-service mechanism is documented for comparison - patients take a PKR 100 slip at reception, after which "consultation, treatments and surgeries are provided for free" [S4]; no equivalent published mechanism exists for AFH beyond the general free-care commitment quoted in Chapter 1 [S3].
+
+# Academic & Clinical Partnerships
+
+## Abu Umara Medical & Dental College (AUMDC)
+
+AFH is the attached teaching hospital of AUMDC, located at 9-km Main Raiwind Road, Bhobtian Chowk, Lahore - the same corridor as the hospital [S4][S7]. AUMDC's admission guide describes the college as "a constituent college of HEC recognized The Green International University" and states that it was "Placed in A+ category by Pakistan Medical Commission at the time of recognition" and "ranked among the top 5 medical colleges of Pakistan" (a hospital Facebook advertisement alternatively prints "A" category; recorded in Chapter 10) [S7][S10]. The MBBS merit formula published by AUMDC weights MDCAT at 50%, FSc/HSSC/A-Levels at 40%, and Matric/O-Level at 10% [S7]. AUMDC admissions contacts are +92-42-35459807-09, 0330-1980702, info@aumdc.edu.pk and admissions@aumdc.edu.pk [S7]. A Facebook group post indexed by search indicates the college admitted its 5th MBBS batch while "our first batch is going to take house [job]" [S10].
+
+## Green International University (GIU)
+
+GIU is located at Bhobtian Avenue, 9 km Raiwind Road, Lahore, with contact numbers +92 42 35459807-09 and +92 3301980703-04 and email info@giu.edu.pk [S8]. Its governance overlaps with the hospital: the AFH Chairman, Muhammad Haider Amin, is Chairman of GIU's Board of Governors, and the GIU rector is Prof. Dr. Amir Gilani [S8]. GIU's School of Nursing "partnered with Ali Fatima Hospital to launch a collaborative program aimed at elevating the expertise of nursing staff and students"; its Nursing Competencies of Research Projects Workshop was held on 2024-05-15 with the participants listed in Table 8, including AFH's Medical Superintendent and Nursing Superintendent [S8]. GIU marketing also cites "Ali Fatima Hospital for Clinical & Practical Training" among reasons to enroll [S10].
+
+## Clinical milestones in the public record
+
+- Milestone / event: Neurosurgery department start | Evidence: "started functioning on 13th November 2023"; OPD organized | Source: [S18]
+- Milestone / event: First kidney transplant | Evidence: YouTube video "First Kidney Transplant | Ali Fatima Hospital | Medical..." | Source: [S9]
+- Milestone / event: World Radiology Day seminar | Evidence: 2023-11-15, GIU event with AFH MS as speaker | Source: [S8]
+- Milestone / event: Nursing research workshop | Evidence: 2024-05-15, GIU School of Nursing x AFH collaborative program | Source: [S8]- Milestone / event: Pakistan Medical Commission visit | Evidence: Facebook post: "Pakistan Medical Commission visited Ali Fatima Hospital Lahore" with Chairman BOG GIU present | Source: [S10]
+- Milestone / event: Ophthalmology capability | Evidence: Department video (619 views); HoD referenced in Lahore General Hospital upgradation project coverage | Source: [S9]
+- Milestone / event: Awareness campaigns | Evidence: 92HD News packages: World Dialysis Day, World AIDS Day seminar, Breast Cancer seminar; dengue awareness video | Source: [S9]
+- Milestone / event: Free physical therapy camp | Evidence: Held with GIU Department of Physical Therapy, 2022-09-08/09 (search-indexed poster) | Source: [S17]
+
+Table 12: Clinical milestones and events evidenced online
+
+A healthcare-projects consultant (Tanveer Ahmed) lists "Ali Fatima Hospital, Jul 2025 - Apr 2026, Lahore" on a public professional profile describing biomedical equipment planning and procurement work, consistent with ongoing infrastructure build-out [S17]. The Monthly Clinic Pathological Conference series appears on the hospital's YouTube channel, indicating a structured academic-clinical governance activity [S9].
+
+# Digital Footprint & Public Communications
+
+## Website architecture and technology
+
+The official website afh.org.pk is a flat ten-page Laravel application fronted by Cloudflare (email obfuscation, challenge pages), with Bootstrap, jQuery, Owl Carousel, Swiper, DataTables and Toastr on the front end, Google Tag Manager (GTM-W85S3LJZ) and Google Analytics 4 (G-8PV41Y8GQR), and a Google site-verification meta tag [S2][S6]. robots.txt disallows nothing ("User-agent: * / Disallow:"); no sitemap.xml or wp-sitemap.xml exists (both return 404) [S2]. The site embeds schema.org JSON-LD of types Hospital (contactPoint, address, sameAs social links), WebSite, and ContactPage; a doctor-listing ItemList schema exists but is empty [S2].
+
+- URL path: / | Title (meta): Ali Fatima Hospital Lahore - Trusted Medical Care | Content status at capture: Full content
+- URL path: /about-us | Title (meta): Know About Ali Fatima Hospital Lahore | Content status at capture: Full content incl. 3 leadership messages
+- URL path: /departments | Title (meta): Ali Fatima Hospital Lahore - Our Departments & Services | Content status at capture: Intro only; cards unpopulated
+- URL path: /our-team | Title (meta): Meet Our Expert Doctors Team at AFH | Content status at capture: "Find a Doctor" shell; doctor cards unpopulated
+- URL path: /contact-us | Title (meta): Contact Ali Fatima Hospital Lahore - Get in Touch | Content status at capture: Full content + form- URL path: /research | Title (meta): Ali Fatima Hospital Research - Medical Studies & Innovations | Content status at capture: DataTable skeleton (Title/De partment/Journal/Date/Auth or); no rows
+- URL path: /achievements | Title (meta): Ali Fatima Hospital Achievements | AFH Milestones Lahore | Content status at capture: Section shell; no entries
+- URL path: /news-and-events | Title (meta): Latest News & Events at Ali Fatima Hospital Lahore | Content status at capture: Section shell; no entries
+- URL path: /blogs | Title (meta): Healthcare Tips & Awareness | Ali Fatimah Hospital Blogs | Content status at capture: AJAX loader; API returns count: 0
+- URL path: /connect-digital | Title (meta): (no meta title) | Content status at capture: Links grid to socials + map + WhatsApp
+
+Table 13: Complete URL inventory with page titles [S2][S6]
+
+Direct probes of the dynamic endpoints confirm the emptiness rather than a rendering failure: GET https://afh.org.pk/blogs?page=1 with an XMLHttpRequest header returns {"html": "", "hasMore": false, "count": 0}, and no equivalent data endpoints exist for departments, doctors, news, achievements or research [S2]. The research page's table columns (#, Title, Department, Journal, Date, Author, Actions) indicate a planned publications database that is not yet populated [S6].
+
+## Social media presence
+
+- Platform: Facebook | URL: facebook.com/afhpkofficial | Status at capture: Active (login-walled to crawlers); posts indexed: career ad (deadline 2026-03-27), PMC visit, "650-bed" descriptions
+- Platform: YouTube | URL: youtube.com/@afhpkofficial | Status at capture: 86 subscribers, 16 videos; channel described in Table 15
+- Platform: Instagram | URL: instagram.com/afhpkofficial | Status at capture: Exists; FCPS/MCPS training post indexed (deadline 2025-07-10) [S15]
+- Platform: LinkedIn | URL: linkedin.com/company/afhpkofficial | Status at capture: Company page linked from site footer and JSON-LD sameAs
+- Platform: Pinterest | URL: pinterest.com/afhpkofficial | Status at capture: Profile live, bio present, zero pins saved
+- Platform: WhatsApp | URL: linked on /connect-digital | Status at capture: Click-to-chat link listed as "WHATSAPP" (URL not exposed in static HTML)
+- Platform: AFH Map | URL: share.google/EvNLshXv7pFl455rq | Status at capture: Google Maps share link on /connect-digital
+
+Table 14: Official social accounts (all handles @afhpkofficial) [S2][S6][S9][S10][S11]Figure 1: Bed capacity as claimed by each of the organization's own information channels. All three values are recorded verbatim; see Chapter 10 for the discrepancy record.
+
+- Video title: Dr. Dimple Mustafa (Medical Superintendent) | AFH | Views: ~1,100 | Posted: ~1 year before capture
+- Video title: Aesthetic Dermatology Clinic | Ali Fatima Hospital Lahore | Views: 765 | Posted: ~1 year
+- Video title: Ophthalmology Department | Ali Fatima Hospital | Lahore | Views: 619 | Posted: ~1 year
+- Video title: Radiology Department | Ali Fatima Hospital | Views: 434 | Posted: ~1 year
+- Video title: Neurosurgery | ALI FATIMA Hospital Lahore | Views: 288 | Posted: ~1 year
+- Video title: Orthopedic | Ali Fatima Hospital | Views: 248 | Posted: ~1 year
+- Video title: World Aids Day | Awareness Seminar | 92Hd News Media Package | Views: 201 | Posted: ~1 year
+- Video title: World Dialysis Day | Ali Fatima Hospital | 92HD News Package | Views: 154 | Posted: ~1 year
+- Video title: Dr. Tariq Bhatti | Public Service Message | Views: 105 | Posted: ~1 year
+- Video title: Dr. Muhammad Hanan Jamil | HoD Eye Department | Views: 100 | Posted: ~1 year
+- Video title: Orientation | First-Year Students | MBBS | Views: 99 | Posted: ~1 year
+- Video title: Monthly Clinic Pathological Conference | Ali Fatima Hospital Lahore | Views: 98 | Posted: ~1 year
+- Video title: Dengue Awareness | Highlight of the Day | Views: 77 | Posted: ~1 year
+- Video title: Breast Cancer | Awareness Seminar | 92Hd News Package | Views: 90 | Posted: ~1 year
+- Video title: Dr. Samar Arfeen | Assistant Professor of Cardiology | Views: 90 | Posted: ~1 year
+
+Table 15: YouTube channel inventory (16 videos; 15 titles captured) [S9]Figure 2: Most-viewed videos on the AFH YouTube channel at capture (channel total: 16 videos, 86 subscribers). The Medical Superintendent's introduction video leads with ~1.1K views.
+
+## Recruitment footprint
+
+- Window: 2024-03-03 | Content: Professor, Associate Professor, Registrar, Deputy Medical Superintendent and other medical/administrative positions (Jobz.pk) | Source: [S12]
+- Window: 2025-01-19 | Content: Assistant Professor / Associate Professor posts for AUMDC / Ali Fatima Hospital Lahore (UPMED portal) | Source: [S13]
+- Window: 2025 (undated) | Content: Senior Registrar ENT (MBBS, FCPS, PMDC-registered); Senior Registrar Medicine; one confirmed FCPS Pediatrics seat | Source: [S13]
+- Window: to 2025-07-10 | Content: FCPS and MCPS training admissions (Instagram post: "Last Date to Apply is 10 July 2025") | Source: [S15]
+- Window: 2025-06-24 | Content: Multiple vacancies listing (Jobz.pk) | Source: [S12]
+- Window: to 2026-03-27 | Content: Career advertisement: "Ali Fatima Hospital (AFH), a 650-be[dded]..." - applications to HR Manager, 9-km Main Raiwind Road, Bhobtian Chowk; Ph 042-35459805 | Source: [S10]
+
+Table 16: Recruitment and training advertisements in the public record## Procurement, media and research footprint
+
+A TenderService Pakistan profile for "Ali Fatima Hospital" lists tender categories including NGO, Solar, Bank, PPRA, Parking, Repair and Maintenance and Printing, addressed to the HR Manager at the Raiwind Road address; the profile page itself is bot-protected and was captured via search index [S16]. Media coverage is dominated by the hospital's own YouTube channel and the 92HD / 92 News packages it republishes (dialysis day, AIDS day, breast cancer awareness) [S9]. The scholarly footprint is currently minimal: one indexed nursing-research article by T. Batool (2026) on breast self-examination knowledge among nursing students names the "School of Nursing, Ali Fatima Teaching Hospital, Green International University, Lahore" as affiliation [S17], while the hospital's own research database remains unpopulated [S6]. The Wayback Machine returned no archived snapshots for afh.org.pk in the capture window, consistent with the website being recently launched [S2].
+
+# Contact & Visiting Directory
+
+The hospital is open 24 hours, Monday through Sunday, all day [S5]. The contact page invites inquiries "for appointments or inquiries" covering "medical information, OPD details, emergency support, or guidance for hospital services" and provides a Google Maps directions section plus a message form with Name, Email, Phone, Subject and Message fields [S5]. The connect-digital page links the Google Maps share resource, all social profiles, and a WhatsApp contact [S6].
+
+- Entity: Ali Fatima Hospital | Channel: Address | Value / URL: Bhobtian Avenue, 9 Km Raiwind Rd, Lahore [S1][S5]
+- Entity: Ali Fatima Hospital | Channel: Phone (site) | Value / URL: 042-35459806 [S1][S5]
+- Entity: Ali Fatima Hospital | Channel: Phone (listing/ads) | Value / URL: +92 42 35459805 [S10][S17]
+- Entity: Ali Fatima Hospital | Channel: Email | Value / URL: info@afh.org.pk [S1][S5]
+- Entity: Ali Fatima Hospital | Channel: Hours | Value / URL: Open 24 Hours, Monday-Sunday, Open All Day [S5]
+- Entity: Ali Fatima Hospital | Channel: Map | Value / URL: share.google/EvNLshXv7pFl455rq [S6]
+- Entity: Ali Fatima Hospital | Channel: Careers post | Value / URL: HR Manager, 9-km Main Raiwind Road, Bhobtian Chowk; Ph 042-35459805 [S10]
+- Entity: AUMDC | Channel: Phones | Value / URL: +92-42-35459807-09; 0330-1980702 [S7]
+- Entity: AUMDC | Channel: Emails | Value / URL: info@aumdc.edu.pk; admissions@aumdc.edu.pk [S7]- Entity: AUMDC | Channel: Address | Value / URL: 9-Km, Main Raiwind Road, Bhobatian Chowk, Lahore [S7]
+- Entity: GIU | Channel: Phones | Value / URL: +92 42 35459807-09; +92 3301980703-04 [S8]
+- Entity: GIU | Channel: Email | Value / URL: info@giu.edu.pk [S8]
+- Entity: GIU | Channel: Address | Value / URL: Bhobtian Avenue, 9 Km, Raiwind Road, Lahore [S8]
+- Entity: Madinah Foundation | Channel: Address | Value / URL: Gate No 2, University Town, Sargodha Road, Faisalabad [S4]
+- Entity: Madinah Foundation | Channel: Phone / Fax | Value / URL: +92 41 886 9891-5 / +92 41 886 9899 [S4]
+- Entity: Madinah Foundation | Channel: Email | Value / URL: mf@tuf.edu.pk [S4]
+
+Table 17: Consolidated contact directory (all values as published)
+
+Location context: the address sits on the Raiwind Road corridor at Bhobtian (Bhobatian) Chowk, 9 km from the city end of the road; the spelling "Bhobtian" (website) and "Bhobatian" (AUMDC) both appear in official sources [S1][S7].
+
+# Source Record & Data Gaps
+
+Every fact in this dossier carries a numbered citation to one of the eighteen sources below. Sources S1-S9, S11 were opened directly during the capture window; sources marked "(search-index capture)" were verified through search-engine result snippets referencing the listed URL, because the underlying pages enforce bot-protection (Cloudflare or login walls) that prevented direct retrieval. All captures were made on 16 November 2026.
+
+[S1] Ali Fatima Hospital - official website, homepage ("Welcome to Ali Fatima Hospital"; capacity, foundation, certifications, contact). https://afh.org.pk/ (Opened directly; accessed 2026-11-16)
+
+[S2] Ali Fatima Hospital - official website technical capture: JSON-LD Hospital/WebSite/ContactPage schemas, meta descriptions, robots.txt, sitemap probes, AJAX endpoint probes (/blogs?page=1), analytics IDs. https://afh.org.pk (Opened directly; accessed 2026-11-16)
+
+[S3] Ali Fatima Hospital - official website, About Us (vision, mission, three leadership messages). https://afh.org.pk/about-us (Opened directly; accessed 2026-11-16)
+
+[S4] Madinah Foundation - official website (foundation registration, mission/vision, Ali Fatima Teaching Hospital profile, disciplines, 2021 statistics, TUF/GIU/MTH projects, contacts). https://madinafoundation.org.pk (Opened directly; accessed 2026-11-16)
+
+[S5] Ali Fatima Hospital - official website, Contact Us (address, hours, form, directions). https://afh.org.pk/contact-us (Opened directly; accessed 2026-11-16)
+
+[S6] Ali Fatima Hospital - official website section pages: /departments, /our-team, /research, /achievements, /news-and-events, /blogs, /connect-digital (rendered-DOM and static capture). https://afh.org.pk/departments (Opened directly; accessed 2026-11-16)[S7] Abu Umara Medical & Dental College - Admission Guide (GIU affiliation, PM&DC; category, merit weightage, contacts). https://aumdc.edu.pk/admission-guide (Opened directly; accessed 2026-11-16)
+
+[S8] Green International University - "Nursing Competencies of Research Projects Workshop" post (partnership program, participants, GIU contacts). https://giu.edu.pk/post-detail/-4 (Opened directly; accessed 2026-11-16)
+
+[S9] Ali Fatima Hospital - YouTube channel (channel description, 86 subscribers, 16 videos with view counts). https://www.youtube.com/@afhpkofficial (Opened directly; accessed 2026-11-16)
+
+[S10] Ali Fatima Hospital - Facebook page afhpkofficial (career advertisement with 2026-03-27 deadline; Pakistan Medical Commission visit post; GIU BOG identification). https://www.facebook.com/afhpkofficial (Search-index capture; accessed 2026-11-16)
+
+[S11] Ali Fatima Hospital - Pinterest profile afhpkofficial (bio present, zero pins). https://www.pinterest.com/afhpkofficial/ (Opened directly; accessed 2026-11-16)
+
+[S12] Jobz.pk - "Ali Fatima Hospital AFH Jobs" vacancies listings (2024-03-03 and 2025-06-24 positions). https://www.jobz.pk/ali-fatima-hospital-afh-vacancies (Search-index capture; accessed 2026-11-16)
+
+[S13] UPMED Jobs Portal - AUMDC / Ali Fatima Hospital Lahore faculty and registrar listings (job 1674 and related posts). https://upmed.net/jobs-portal/job/1674/abu-umara-medical-dental-college-lahore-ali-fatima-hospital-lahore (Search-index capture; accessed 2026-11-16)
+
+[S14] The University of Faisalabad - news item "Mian Muhammad Hanif (SI), Patron-in-Chief, Madinah Foundation, Honored with Lifetime Achievement Award" (2025-08-08). https://tuf.edu.pk/news-and-events/mian-muhammad-hanif-si-patron-in-chief-madinah-foundation-honored-with-l ifetime-achievement-award (Search-index capture; accessed 2026-11-16)
+
+[S15] Ali Fatima Hospital - Instagram post: FCPS and MCPS training in Ali Fatima Hospital Lahore (apply by 10 July 2025). https://www.instagram.com/p/DLXp_g7qAj- (Search-index capture; accessed 2026-11-16)
+
+[S16] TenderService Pakistan - Ali Fatima Hospital tenders profile (tender categories, HR Manager address). https://tenderservice.pk/company/ali-fatima-hospital_389835 (Search-index capture; accessed 2026-11-16)
+
+[S17] Search-index records: Google business listing snippet (phone +92 42 35459805; "Focus on patient rights, infection control, and quality enhancement"); PM&DC-recognized; colleges teaching-hospital list naming "Abu Umara Medical & Dental College ... Ali Fatima Hospital, Lahore (Own)"; GIU allied-health promotional posts; free physical therapy camp poster (2022-09-08/09); T. Batool (2026) nursing-research article affiliation; professional profile of a healthcare-projects consultant (Jul 2025 - Apr 2026). Various URLs surfaced via Google/Bing search results (Search-index capture; accessed 2026-11-16)
+
+[S18] Ali Fatima Hospital - Neurosurgery department page (indexed): "The Department of Neurosurgery ALI FATIMA Hospital Lahore started functioning on 13th November 2023". Departmental page surfaced via search index (Search-index capture; accessed 2026-11-16)## Documented discrepancies (all values preserved verbatim)
+
+- Item: Bed capacity | Conflicting statements (all from the organization's own channels): 650 beds: AFH website, Facebook career ad, AUMDC promotional post [S1][S10]; 600 beds: AUMDC history snippet (search-indexed) [S17]; 500 beds: Madinah Foundation website [S4]
+- Item: Telephone | Conflicting statements (all from the organization's own channels): 042-35459806 on website and JSON-LD [S1][S2]; +92 42 35459805 in Google listing, career ad and HR contacts [S10][S16][S17]
+- Item: Nursing council name | Conflicting statements (all from the organization's own channels): "Pakistan Nursing Council (PNC)" on homepage badges [S1]; "PNMC" in the Medical Superintendent message [S3]
+- Item: AUMDC PM&DC; category | Conflicting statements (all from the organization's own channels): "A+ category ... at the time of recognition" in AUMDC admission guide [S7]; "A Category" in AUMDC promotional post [S10]
+- Item: University ordinance text | Conflicting statements (all from the organization's own channels): Foundation site describes both TUF and GIU as recognized under "Punjab Ordinance No LX of 2002"; the duplication suggests copy-through from the TUF text [S4]
+- Item: Address spelling | Conflicting statements (all from the organization's own channels): "Bhobtian" (AFH site) vs "Bhobatian" (AUMDC) for the same chowk [S1][S7]
+- Item: Postal code | Conflicting statements (all from the organization's own channels): JSON-LD prints 42000 for the Lahore address [S2]
+
+Table 18: Discrepancy record
+
+## Data gaps (absence of evidence, recorded as of the capture date)
+
+- Item: Hospital founding / inauguration date | Status: Not published on any official channel; earliest published activity statistics relate to 2021 [S4]
+- Item: Annual reports & financials (AFH) | Status: Not published; foundation site lists an Annual Reports menu for foundation publications, none surfaced for AFH in the capture window [S4][S6]
+- Item: Patient tariffs / price list | Status: Not published on the website [S6]
+- Item: Doctor directory | Status: Website section exists but is unpopulated; ItemList JSON-LD empty [S2][S6]
+- Item: Department detail pages | Status: Website section exists but unpopulated [S6]
+- Item: News, events, blog articles | Status: All three sections empty; blog API returns count 0 [S2][S6]
+- Item: Research publications database | Status: Table skeleton present, zero rows; one external-indexed nursing article identified [S6][S17]
+- Item: Board of Governors composition (AFH) | Status: Only the Chairman identified; full BOG composition not published [S3]
+- Item: Facebook / Instagram follower counts | Status: Not retrievable (login walls); only YouTube publishes counts (86 subscribers) [S9]
+- Item: Bed occupancy / current statistics | Status: Only 2021 statistics published [S4]
+- Item: Archived website history | Status: No Wayback Machine snapshots retrieved for afh.org.pk [S2]
+
+Table 19: Information not published or not locatable in public sources# Appendix A. Website Page-by-Page Content Inventory
+
+The inventory below records, for each of the ten URLs, the structure and the substantive content captured on 16 November 2026 (static HTML plus rendered DOM plus endpoint probes). It is designed to serve as a complete map for rebuilding or mirroring the site content.
+
+- Page: / | Captured structure: Hero banner; Who We Are; 4 pillar blurbs; Certification & Recognition strip (8 badges); footer | Substantive content captured: 650-bed claim; Madinah Foundation ownership; 24/7 services; tagline; contact block; newsletter form; copyright 2026
+- Page: /about-us | Captured structure: Why Choose Us (3 numbered items); Our Vision; Our Mission; MESSAGES section | Substantive content captured: Free-care commitment; vision and mission verbatim; three full leadership messages (Appendix B)
+- Page: /departments | Captured structure: Intro paragraph; department-card container | Substantive content captured: Intro copy only; cards unpopulated at capture
+- Page: /our-team | Captured structure: "Find a Doctor" heading; doctor-card container; empty ItemList JSON-LD | Substantive content captured: No doctor entries captured
+- Page: /contact-us | Captured structure: Intro; Google Maps directions section; contact info block; opening-hours block; message form | Substantive content captured: Address, email, phone, 24/7 hours, form fields (Name/Email/Phone/Subject/Message)
+- Page: /research | Captured structure: DataTable with columns #, Title, Department, Journal, Date, Author, Actions | Substantive content captured: Header row only; no data rows
+- Page: /achievements | Captured structure: "See our latest Achievements" section shell | Substantive content captured: No entries captured
+- Page: /news-and-event s | Captured structure: "News & Events POST" / "See our latest news post" shells | Substantive content captured: No entries captured
+- Page: /blogs | Captured structure: Banner; search input; infinite-scroll list; AJAX loader | Substantive content captured: GET /blogs?page=1 returned {"html":"", "hasMore":false, "count":0}
+- Page: /connect-digital | Captured structure: Links grid | Substantive content captured: Website, AFH Map, Facebook, Instagram, YouTube, LinkedIn, Pinterest, WhatsApp targets
+
+Table A1: Page inventory and captured content
+
+Shared footer across all pages: address block, "EMAIL US: info@afh.org.pk", "CALL US: 042-35459806", Helpful Links (About Us, Researches, Our Team, Achievements, Connect Digitally), newsletter subscription ("Submit now"), and the line "Copyright 2026. All Rights Reserved By AFH" [S1][S6].# Appendix B. Leadership Messages (Verbatim)
+
+The three leadership messages published on the About Us page are reproduced verbatim below, sanitized only for encoding artifacts [S3]. They are retained in full because they are the richest first-person statements of the hospital's positioning and are directly reusable for website and RAG ingestion.
+
+As the Patron in Chief of Ali Fatima Hospital, I extend a warm welcome to you all. Our commitment to healthcare excellence is reflected through our advanced medical facilities, qualified healthcare professionals, and patient-centered approach to treatment and care. At Ali Fatima Hospital (AFH), your health and well-being remain our highest priority. We strive to combine compassion, innovation, and modern medical practices to provide quality healthcare services for our community. I sincerely appreciate the dedication of our medical staff, management, and the trust of our community, which continue to strengthen our mission of serving humanity with excellence and care. Together, we are building a healthier and stronger future. Thank you for choosing Ali Fatima Hospital (AFH) - your trusted healthcare partner. Best Regards, Mian Muhammad Hanif, Patron in Chief, Ali Fatima Hospital
+
+At Ali Fatima Hospital, we are committed to providing quality healthcare with compassion, professionalism, and excellence. As Chairman, I take pride in leading a dedicated team focused on delivering patient-centered care through modern medical facilities, experienced healthcare professionals, and a strong commitment to community well-being. We sincerely thank you for placing your trust in Ali Fatima Hospital (AFH). Your health, comfort, and care remain our highest priority. Best regards, Muhammad Haider Amin, Chairman, Ali Fatima Hospital (AFH)
+
+It gives me immense pride and privilege to serve as the Medical Superintendent of our esteemed 650-bedded tertiary care hospital named Ali Fatima, a state-of-the-art institution dedicated to delivering compassionate, affordable, and high-quality healthcare to all sections of society. Our hospital stands at the confluence of clinical excellence, academic rigor, and humanitarian service and we remain committed to our founding values: care without discrimination, education without compromise, and innovation with integrity. With a highly skilled team of doctors, nurses, paramedics, and support staff, we provide advanced diagnostic, therapeutic, and surgical services across all major specialties and super specialties. We take pride in being a referral centre for complex cases, serving not only our immediate community but also patients from across the region. As a teaching institution, we are constituent of AUMDC /GIU, licenced by Punjab Healthcare Commission, registered by PMDC, PNMC, PNRA, PBTA and other governing bodies like CPSP, nurturing the next generation of medical professionals through robust undergraduate and postgraduate programs. Our emphasis on continuous medical education, research, and training ensures that both our staff and students remain at the forefront of medical science. We are also deeply aware of our social responsibility. Through various outreach programs, health camps, and charity initiatives, we strive to make quality healthcare accessible to the underserved and marginalized. I extend my sincere gratitude to our dedicated staff, supportive administration, and all stakeholders who are contributing continuously to our mission. Together, we continue to uphold our vision of being a beacon of hope, healing, and learning. Warm regards, Dr Dimple Mustafa, Medical Superintendent, Ali Fatima Hospital (AFH)# Appendix C. Reuse Notes (RAG & Website Building)
+
+This dossier was compiled with two downstream uses in mind, per the commissioning brief: ingestion into a retrieval-augmented generation (RAG) corpus and reuse as the content seed for building or rebuilding web properties. The notes below document how the material is organized to support both.
+
+## Entity normalization
+
+- Canonical entity: Ali Fatima Hospital | Type: Hospital | Aliases / identifiers found in sources: AFH; Ali Fatima hospital (AFH) (JSON-LD); Ali Fatima Teaching Hospital (foundation site); afh.org.pk; @afhpkofficial
+- Canonical entity: Madinah Foundation | Type: Charitable foundation | Aliases / identifiers found in sources: Madina Foundation (spelling on site); mf@tuf.edu.pk; facebook.com/madinafoundation.org.pk
+- Canonical entity: Abu Umara Medical & Dental College | Type: Medical college | Aliases / identifiers found in sources: AUMDC; aumdc.edu.pk; "constituent college of GIU"
+- Canonical entity: Green International University | Type: University | Aliases / identifiers found in sources: GIU; giu.edu.pk; "HEC recognized" (AUMDC guide); Chairman BOG shared with AFH
+- Canonical entity: Madinah Teaching Hospital | Type: Hospital (Faisalabad) | Aliases / identifiers found in sources: MTH; attached to UMDC and TUF
+- Canonical entity: The University of Faisalabad | Type: University | Aliases / identifiers found in sources: TUF; launched by the foundation in 2002
+
+Table C1: Entity names and aliases
+
+## RAG ingestion guidance
+
+Each numbered chapter of this dossier is self-contained: headings carry the chapter number, tables are already structured (Tables 1-19 plus A1 and C1), and every factual statement is citation-keyed [S1]-[S18] with the full bibliography in Chapter 10, so individual chapters or tables can be chunked without losing provenance. The verbatim texts in Appendix B and the quotes in Chapters 1 and 6 are safe to embed as standalone passages because they preserve source attribution internally. The discrepancy table (Table 18) should be retained in any RAG corpus so that a retrieval system does not silently normalize the 500/600/650-bed conflict to a single value.## Website-build content checklist
+
+- Content type: About / mission / vision | Available from capture: Full verbatim texts + 3 leadership bios [S3] | Gap to request from hospital: Founding year and history narrative
+- Content type: Department catalog | Available from capture: 15 disciplines + 3 additional units [S4][S18] | Gap to request from hospital: Per-department descriptions, services, head names
+- Content type: Doctor profiles | Available from capture: 7 named individuals with roles [S3][S8][S9] | Gap to request from hospital: Full consultant directory with qualifications
+- Content type: Statistics | Available from capture: 2021 OPD/admissions/operations [S4] | Gap to request from hospital: Current-year statistics and occupancy
+- Content type: Certifications | Available from capture: 8 badges + MS message list [S1][S3] | Gap to request from hospital: License numbers and validity dates
+- Content type: News / events / blogs | Available from capture: Section shells only (empty) [S6] | Gap to request from hospital: Editorial backlog and posting workflow
+- Content type: Research outputs | Available from capture: Table skeleton only [S6] | Gap to request from hospital: Publication list from departments
+- Content type: Contact & locations | Available from capture: Complete directory (Table 17) [S5][S7][S8][S4] | Gap to request from hospital: Department-level extensions, OPD schedule
+- Content type: Media & socials | Available from capture: Full channel inventory + handles [S9] | Gap to request from hospital: Follower metrics, brand assets
+
+Table C2: Content types available for a rebuild vs. content still missing
+
+## How to cite this dossier
+
+Cite as: "Ali Fatima Hospital (AFH) - Organizational Intelligence Dossier, compiled 16 November 2026 from afh.org.pk and public records" and retain the [S#] keys with the Chapter 10 bibliography when reusing individual facts. All statements in this document describe what the cited sources published as of the capture date; they are reproduced for research purposes and remain the property of their respective owners.

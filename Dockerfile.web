@@ -1,0 +1,38 @@
+# ---------- stage 1: composer dependencies ----------
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY laravel/composer.json laravel/composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
+COPY laravel/ ./
+RUN composer dump-autoload --optimize --no-dev --no-interaction
+
+# ---------- stage 2: PHP 8.4 + Apache ----------
+FROM php:8.4-apache
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      libpng-dev libjpeg-dev libwebp-dev libfreetype6-dev libzip-dev libpq-dev unzip curl \
+ && docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype \
+ && docker-php-ext-install pdo_pgsql gd zip exif bcmath opcache \
+ && rm -rf /var/lib/apt/lists/* \
+ && a2enmod rewrite headers \
+ && sed -ri 's/^ServerTokens .*/ServerTokens Prod/; s/^ServerSignature .*/ServerSignature Off/' /etc/apache2/apache2.conf /etc/apache2/conf-available/security.conf \
+ && echo 'TraceEnable off' >> /etc/apache2/apache2.conf
+
+COPY docker/php.ini /usr/local/etc/php/conf.d/zz-afh.ini
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY docker/entrypoint.sh /usr/local/bin/afh-entrypoint
+RUN chmod +x /usr/local/bin/afh-entrypoint
+
+COPY --from=vendor /app /var/www/html
+
+WORKDIR /var/www/html
+RUN mkdir -p storage/app/media storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache /data/media /data/uploads \
+ && chown -R www-data:www-data storage bootstrap/cache
+
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
+  CMD curl -fsS http://127.0.0.1/up >/dev/null || exit 1
+
+ENTRYPOINT ["afh-entrypoint"]

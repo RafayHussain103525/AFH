@@ -1,0 +1,15 @@
+{
+  "name": "ali-fatima-hospital",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ali Fatima Hospital — website, Fatima Care AI (RAG) and admin dashboard",
+  "scripts": {
+    "dev": "bun --watch server.js",
+    "start": "bun server.js",
+    "ingest": "bun scripts/ingest.mjs",
+    "eval:collect": "bun scripts/collect.mjs",
+    "eval:score": "python eval/ragas_eval.py",
+    "eval": "bun scripts/collect.mjs && python eval/ragas_eval.py"
+  }
+}
