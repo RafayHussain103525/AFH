@@ -26,8 +26,9 @@ class LeadController extends Controller
             return response()->json(['detail' => 'Please add a phone number or email so we can reach you.'], 422);
         }
 
-        Lead::create([
-            'id' => (string) Str::uuid(),
+        $lead = new Lead();
+        $lead->id = (string) Str::uuid();
+        $lead->fill([
             'name' => trim(strip_tags($data['name'])),
             'email' => isset($data['email']) ? trim($data['email']) : null,
             'phone' => isset($data['phone']) ? trim($data['phone']) : null,
@@ -37,6 +38,7 @@ class LeadController extends Controller
             'session_id' => $data['session_id'] ?? null,
             'status' => 'new',
         ]);
+        $lead->save();
 
         return response()->json(['status' => 'ok', 'message' => 'Received — our team will contact you shortly.'], 201);
     }

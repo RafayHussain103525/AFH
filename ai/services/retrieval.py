@@ -72,12 +72,21 @@ def keyword_search(query: str, rows, top_k: int | None = None) -> list[dict]:
 
 
 async def keyword_search_db(query: str, top_k: int | None = None) -> list[dict]:
+    top_k = top_k or settings.TOP_K_RETRIEVE
+    terms = [t for t in re.findall(r"[a-z0-9]{3,}", query.lower()) if t not in STOP]
+    if not terms:
+        return []
+    tsquery = " | ".join(terms)
     async with dbm.connection() as conn:
         rows = await conn.fetch(
-            "SELECT c.id, c.document_id, c.chunk_index, c.content, c.meta, d.filename "
-            "FROM chunks c JOIN documents d ON d.id = c.document_id"
+            "SELECT c.id, c.document_id, c.chunk_index, c.content, c.meta, d.filename, "
+            "       ts_rank(to_tsvector('english', c.content), to_tsquery('english', $1)) AS score "
+            "FROM chunks c JOIN documents d ON d.id = c.document_id "
+            "WHERE to_tsvector('english', c.content) @@ to_tsquery('english', $1) "
+            "ORDER BY score DESC LIMIT $2",
+            tsquery, top_k,
         )
-    return keyword_search(query, rows, top_k)
+    return [_item(row, _row_meta(row), float(row["score"] or 0.0)) for row in rows]
 
 
 async def rerank(query: str, chunks: list[dict]) -> list[dict]:
