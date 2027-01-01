@@ -12,3 +12,6 @@ storage/app/public/*
 README.md
 AGENTS.md
 CLAUDE.md
+.env
+.env.*
+!.env.example

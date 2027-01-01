@@ -33,7 +33,7 @@ class ChatController extends Controller
         }
         $body = json_encode([
             'query' => mb_substr($query, 0, 1200),
-            'session_id' => preg_replace('/[^A-Za-z0-9_-]/', '', $session) ?: 'anon',
+            'session_id' => mb_substr(preg_replace('/[^A-Za-z0-9_-]/', '', $session), 0, 64) ?: 'anon',
         ]);
 
         $stream = $request->query('stream', '1') !== '0';

@@ -37,6 +37,10 @@ class SecurityHeaders
             'X-Permitted-Cross-Domain-Policies' => 'none',
         ];
 
+        if ($request->secure()) {
+            $headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+        }
+
         foreach ($headers as $name => $value) {
             if (! $response->headers->has($name)) {
                 $response->headers->set($name, $value);

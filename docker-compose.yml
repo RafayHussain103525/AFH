@@ -1,7 +1,7 @@
 x-ai-env: &ai-env
   AFH_DATA: /data
   AFH_CORPUS: /app/corpus
-  AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN}
+  AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN:?set AFH_INTERNAL_TOKEN in .env}
   TOP_K_RETRIEVE: ${TOP_K_RETRIEVE:-20}
   TOP_K_FINAL: ${TOP_K_FINAL:-5}
   HISTORY_TURNS: ${HISTORY_TURNS:-6}
@@ -13,7 +13,7 @@ x-ai-env: &ai-env
   DB_PORT: ${DB_PORT:-5432}
   DB_DATABASE: ${DB_DATABASE:-afh}
   DB_USERNAME: ${DB_USERNAME:-afh}
-  DB_PASSWORD: ${DB_PASSWORD}
+  DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
   DB_POOL_MIN: ${DB_POOL_MIN:-1}
   DB_POOL_MAX: ${DB_POOL_MAX:-10}
   REDIS_HOST: ${REDIS_HOST:-valkey}
@@ -36,7 +36,7 @@ services:
     environment:
       POSTGRES_DB: ${DB_DATABASE:-afh}
       POSTGRES_USER: ${DB_USERNAME:-afh}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
     volumes:
       - afh-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -70,12 +70,16 @@ services:
       - "4500:80"
     environment:
       APP_URL: http://127.0.0.1:4500
+      APP_KEY: ${APP_KEY:?generate with php artisan key:generate --show and set APP_KEY in .env}
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
       DB_CONNECTION: ${DB_CONNECTION:-pgsql}
       DB_HOST: ${DB_HOST:-db}
       DB_PORT: ${DB_PORT:-5432}
       DB_DATABASE: ${DB_DATABASE:-afh}
       DB_USERNAME: ${DB_USERNAME:-afh}
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
       DB_FOREIGN_KEYS: ${DB_FOREIGN_KEYS:-true}
       REDIS_CLIENT: ${REDIS_CLIENT:-predis}
       REDIS_HOST: ${REDIS_HOST:-valkey}
@@ -86,9 +90,9 @@ services:
       CACHE_STORE: ${CACHE_STORE:-redis}
       SESSION_DRIVER: ${SESSION_DRIVER:-redis}
       AFH_AI_URL: http://ai:8001
-      AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN}
+      AFH_INTERNAL_TOKEN: ${AFH_INTERNAL_TOKEN:?set AFH_INTERNAL_TOKEN in .env}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@afh.org.pk}
       AFH_MEDIA_DIR: /data/media
       AFH_UPLOAD_DIR: /data/uploads
@@ -109,7 +113,8 @@ services:
     restart: unless-stopped
     user: "33:33"   # same uid as Apache (www-data) so uploads in /data are readable
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       <<: *ai-env
     expose:
@@ -134,7 +139,8 @@ services:
     user: "33:33"
     command: ["python", "worker_service.py"]
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       <<: *ai-env
     volumes:

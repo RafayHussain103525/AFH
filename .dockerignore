@@ -14,4 +14,6 @@ laravel/storage/framework/sessions
 laravel/storage/framework/views
 laravel/storage/app/private
 laravel/storage/app/public
-!laravel/.env
+laravel/.env
+**/.env.*
+!**/.env.example

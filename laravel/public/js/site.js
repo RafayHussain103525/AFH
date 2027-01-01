@@ -9,6 +9,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const icon = (name, cls = "ico") =>
     `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="assets/icons.svg?v=2#${name}"></use></svg>`;
+  const escHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Hidden-before-reveal is only applied when JS + motion are both available.
@@ -343,16 +344,21 @@
   /* ---------------- news ---------------- */
   const newsGrid = $("#news-grid");
   if (newsGrid && window.NEWS) {
-    newsGrid.innerHTML = window.NEWS.map((n) => `
-      <article class="news-card reveal">
-        <div class="n-img"><img src="${n.img.src}" srcset="${n.img.srcset}" sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 32vw" alt="${n.title}" loading="lazy" decoding="async" width="${n.img.w}" height="${n.img.h}"></div>
+    newsGrid.innerHTML = window.NEWS.map((n) => {
+      // News rows come from the database: escape every field before innerHTML,
+      // and tolerate stories without a picture (n.img may be null).
+      const img = n.img ? `
+        <div class="n-img"><img src="${escHtml(n.img.src)}" srcset="${escHtml(n.img.srcset)}" sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 32vw" alt="${escHtml(n.title)}" loading="lazy" decoding="async" width="${Number(n.img.w) || 0}" height="${Number(n.img.h) || 0}"></div>` : "";
+      return `
+      <article class="news-card reveal">${img}
         <div class="n-body">
-          <span class="n-meta">${n.tag}</span>
-          <h3>${n.title}</h3>
-          <p>${n.text}</p>
+          <span class="n-meta">${escHtml(n.tag)}</span>
+          <h3>${escHtml(n.title)}</h3>
+          <p>${escHtml(n.text)}</p>
           <a class="link-arrow" href="about.html#milestones">Read the story ${icon("i-arrow")}</a>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
     $$(".reveal", newsGrid).forEach((el) => el.classList.add("is-in"));
   }
 
@@ -416,7 +422,13 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sessionId =
     localStorage.getItem("afh_session") ||
-    (() => { const id = "afh_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("afh_session", id); return id; })();
+    (() => {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      const id = "afh_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("afh_session", id);
+      return id;
+    })();
 
   const starters = [
     "Book an appointment",

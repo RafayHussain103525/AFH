@@ -98,7 +98,7 @@ async def rerank(query: str, chunks: list[dict]) -> list[dict]:
         data = await generate_json(
             f"You are a relevance-scoring engine for a hospital knowledge base. Given a QUERY and numbered PASSAGES, "
             f"score how well each passage helps answer the query.\n\nQUERY: {query}\n\nPASSAGES:\n{numbered}\n\n"
-            f'Respond ONLY as JSON: {{"rankings": [{{"index": 0, "score": 8}}]}} covering every passage index 0-10.',
+            f'Respond ONLY as JSON: {{"rankings": [{{"index": 0, "score": 8}}]}} covering every passage index 0-{len(chunks) - 1}.',
             system="You output valid JSON only. No prose.",
             max_tokens=1200,
         )

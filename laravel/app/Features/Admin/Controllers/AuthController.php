@@ -31,7 +31,7 @@ class AuthController extends Controller
             ]);
         }
 
-        $ok = Auth::attempt(['username' => $data['username'], 'password' => $data['password']], true);
+        $ok = Auth::attempt(['username' => $data['username'], 'password' => $data['password']], $request->boolean('remember'));
         if (! $ok) {
             RateLimiter::hit($key, 60);
             throw ValidationException::withMessages(['username' => 'Invalid credentials.']);

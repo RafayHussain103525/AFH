@@ -22,6 +22,14 @@ async def fail_stale_eval_runs() -> None:
             "WHERE status='running' AND started_at < now() - make_interval(mins => $1::int)",
             settings.STALE_JOB_MINUTES,
         )
+        # A crash between the DB insert and the Valkey push can leave a job row
+        # 'queued' forever, which would block new evaluations (has_active).
+        await conn.execute(
+            "UPDATE worker_jobs SET status='failed', error='Timed out', finished_at=now() "
+            "WHERE type='evaluation' AND status IN ('queued','retry') "
+            "AND created_at < now() - make_interval(mins => $1::int)",
+            settings.STALE_JOB_MINUTES,
+        )
 
 
 async def cleanup_stale_jobs() -> None:
@@ -32,6 +40,11 @@ async def cleanup_stale_jobs() -> None:
             "UPDATE documents SET status='failed', error='Timed out (service restarted)' "
             "WHERE status IN ('queued','processing') "
             "AND created_at < now() - make_interval(mins => $1::int)",
+            settings.STALE_JOB_MINUTES,
+        )
+        await conn.execute(
+            "UPDATE worker_jobs SET status='failed', error='Timed out (service restarted)', finished_at=now() "
+            "WHERE status IN ('queued','retry') AND created_at < now() - make_interval(mins => $1::int)",
             settings.STALE_JOB_MINUTES,
         )
 

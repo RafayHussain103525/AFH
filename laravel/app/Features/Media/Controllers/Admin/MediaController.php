@@ -46,6 +46,11 @@ class MediaController extends Controller
         }
         [$w, $h] = $info;
 
+        // Decompression-bomb guard: refuse absurd pixel counts before GD allocates.
+        if ($w > 12000 || $h > 12000 || $w * $h > 40000000) {
+            return back()->withInput()->withErrors(['image' => 'Image dimensions are too large (max 12000x12000 px / 40 MP).']);
+        }
+
         // ---- aspect-ratio checker ----
         $slot = config("afh.slots.{$data['slot']}");
         if ($w < $slot['min_w']) {

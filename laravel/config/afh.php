@@ -37,6 +37,14 @@ return [
         'storage' => env('AFH_UPLOAD_DIR', '/data/uploads'),
     ],
 
+    // Admin account seeded on deploy. Read through config() so the seeder
+    // keeps working when `php artisan config:cache` has been run.
+    'admin' => [
+        'username' => env('ADMIN_USERNAME', 'admin'),
+        'password' => env('ADMIN_PASSWORD'),
+        'email' => env('ADMIN_EMAIL', 'admin@afh.org.pk'),
+    ],
+
     'chat' => [
         'url' => env('AFH_AI_URL', 'http://ai:8001'),
         'token' => env('AFH_INTERNAL_TOKEN', ''),

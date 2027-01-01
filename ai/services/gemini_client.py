@@ -46,7 +46,6 @@ class FatalError(Exception):
 
 
 _last_model: str | None = None
-_cache_lock = asyncio.Lock()
 
 
 def chain() -> list[str]:
@@ -116,16 +115,21 @@ def _body(prompt: str, system: str | None = None, temperature: float = 0.3,
 
 
 async def _post_model(client: httpx.AsyncClient, model: str, suffix: str, payload: dict,
-                      retries: int = 2) -> httpx.Response:
+                      retries: int = 2, stream: bool = False) -> httpx.Response:
     last_err: Exception | None = None
     if payload.get("generationConfig", {}).get("thinkingConfig") and await _no_thinking(model):
         payload["generationConfig"].pop("thinkingConfig", None)
 
     for attempt in range(retries + 1):
         try:
-            res = await client.post(f"{BASE}/models/{model}{suffix}",
-                                    headers={"Content-Type": "application/json", "x-goog-api-key": KEY},
-                                    json=payload, timeout=60)
+            req = client.build_request(
+                "POST", f"{BASE}/models/{model}{suffix}",
+                headers={"Content-Type": "application/json", "x-goog-api-key": KEY},
+                json=payload, timeout=60,
+            )
+            # stream=True keeps the SSE body unread so tokens reach the browser
+            # live (client.post() would buffer the whole answer first).
+            res = await client.send(req, stream=stream)
         except Exception as e:  # network
             last_err = RuntimeError(f"network: {e}")
             if attempt == retries:
@@ -135,6 +139,7 @@ async def _post_model(client: httpx.AsyncClient, model: str, suffix: str, payloa
 
         if res.status_code == 200:
             return res
+        await res.aread()  # error bodies are small; required when stream=True
         text = res.text
 
         if res.status_code == 400 and ("API key not valid" in text or "API_KEY_INVALID" in text):
@@ -230,7 +235,7 @@ async def generate_stream(prompt: str, **opts) -> AsyncIterator[str]:
     await _wait_gen()
     client = httpx.AsyncClient(timeout=httpx.Timeout(90, connect=10))
     try:
-        res = await _with_model(lambda m: _post_model(client, m, ":streamGenerateContent?alt=sse", _body(prompt, **opts)))
+        res = await _with_model(lambda m: _post_model(client, m, ":streamGenerateContent?alt=sse", _body(prompt, **opts), stream=True))
         buffer = ""
         async for chunk in res.aiter_text():
             buffer += chunk
@@ -281,44 +286,49 @@ async def _cache_set_many(pairs: list[tuple[str, list[float]]]) -> None:
 
 
 async def embed(texts: list[str], task_type: str = "RETRIEVAL_DOCUMENT") -> list[list[float]]:
+    """Embed texts with a shared Valkey cache.
+
+    No process-wide lock here: the cache is atomic in Valkey, and holding a
+    lock across the RPM waits used to block chat-query embeddings behind long
+    document-ingestion batches. Duplicate concurrent work is harmless.
+    """
     if not KEY:
         raise FatalError("GEMINI_API_KEY is not set")
-    async with _cache_lock:
-        keys = [_cache_key(t, task_type) for t in texts]
-        cached = await _cache_get_many(keys)
-        out: list = [None] * len(texts)
-        missing = []
-        for i, raw in enumerate(cached):
-            if raw:
-                try:
-                    out[i] = json.loads(raw)
-                    continue
-                except Exception:
-                    pass
-            missing.append(i)
-        if not missing:
-            return out
-
-        batch = 50
-        for start in range(0, len(missing), batch):
-            idx = missing[start:start + batch]
-            await _wait_embed()
-            payload = {"requests": [
-                {"model": f"models/{EMBED_MODEL}",
-                 "content": {"parts": [{"text": str(texts[i])[:8000]}]},
-                 "taskType": task_type, "outputDimensionality": EMBED_DIM}
-                for i in idx
-            ]}
-            async with httpx.AsyncClient() as client:
-                res = await _post_model(client, EMBED_MODEL, ":batchEmbedContents", payload, retries=5)
-            vectors = res.json().get("embeddings", [])
-            if len(vectors) != len(idx):
-                raise RuntimeError(f"embedding count mismatch ({len(vectors)}/{len(idx)})")
-            pairs = []
-            for j, entry in enumerate(vectors):
-                clean = [round(v, 6) for v in entry["values"]]
-                out[idx[j]] = clean
-                pairs.append((keys[idx[j]], clean))
-            await _cache_set_many(pairs)
-            await asyncio.sleep(0.3)
+    keys = [_cache_key(t, task_type) for t in texts]
+    cached = await _cache_get_many(keys)
+    out: list = [None] * len(texts)
+    missing = []
+    for i, raw in enumerate(cached):
+        if raw:
+            try:
+                out[i] = json.loads(raw)
+                continue
+            except Exception:
+                pass
+        missing.append(i)
+    if not missing:
         return out
+
+    batch = 50
+    for start in range(0, len(missing), batch):
+        idx = missing[start:start + batch]
+        await _wait_embed()
+        payload = {"requests": [
+            {"model": f"models/{EMBED_MODEL}",
+             "content": {"parts": [{"text": str(texts[i])[:8000]}]},
+             "taskType": task_type, "outputDimensionality": EMBED_DIM}
+            for i in idx
+        ]}
+        async with httpx.AsyncClient() as client:
+            res = await _post_model(client, EMBED_MODEL, ":batchEmbedContents", payload, retries=5)
+        vectors = res.json().get("embeddings", [])
+        if len(vectors) != len(idx):
+            raise RuntimeError(f"embedding count mismatch ({len(vectors)}/{len(idx)})")
+        pairs = []
+        for j, entry in enumerate(vectors):
+            clean = [round(v, 6) for v in entry["values"]]
+            out[idx[j]] = clean
+            pairs.append((keys[idx[j]], clean))
+        await _cache_set_many(pairs)
+        await asyncio.sleep(0.3)
+    return out

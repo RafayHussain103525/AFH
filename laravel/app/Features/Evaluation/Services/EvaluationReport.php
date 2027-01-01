@@ -49,7 +49,8 @@ class EvaluationReport
                       ORDER BY u.id DESC LIMIT 1) AS question
                FROM chat_messages a
               WHERE a.role = 'assistant' AND a.judge_score IS NOT NULL
-              ORDER BY a.id DESC LIMIT {$limit}"
+              ORDER BY a.id DESC LIMIT ?",
+            [$limit]
         );
 
         $liveRows = [];

@@ -14,15 +14,16 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ---- admin account (from env, never a hardcoded weak default) ----
-        $username = env('ADMIN_USERNAME', 'admin');
-        $password = env('ADMIN_PASSWORD');
+        $username = (string) config('afh.admin.username', 'admin');
+        $password = config('afh.admin.password');
         if (! $password) {
             $password = \Illuminate\Support\Str::password(20);
             $this->command?->warn("ADMIN_PASSWORD is not set — generated: {$password}");
         }
         $user = User::firstOrNew(['username' => $username]);
+        $user->username = $username; // explicit: never rely on mass assignment for the login key
         $user->name = 'Hospital Administrator';
-        $user->email = env('ADMIN_EMAIL', 'admin@afh.org.pk');
+        $user->email = (string) config('afh.admin.email', 'admin@afh.org.pk');
         if (! $user->exists || ! Hash::check($password, $user->password)) {
             $user->password = Hash::make($password);
         }

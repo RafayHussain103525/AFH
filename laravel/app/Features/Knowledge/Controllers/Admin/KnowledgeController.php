@@ -44,7 +44,10 @@ class KnowledgeController extends Controller
         $dir = rtrim((string) config('afh.pdf.storage'), '/');
         File::ensureDirectoryExists($dir);
         $path = $dir.'/'.$id.'.pdf';
-        File::move($file->getRealPath(), $path) || copy($file->getRealPath(), $path);
+        // UploadedFile::move() handles cross-filesystem moves (/tmp and /data are
+        // different mounts in Docker). The old `File::move() || copy()` raised a
+        // warning->ErrorException on EXDEV and then re-read an already-moved file.
+        $file->move($dir, $id.'.pdf');
 
         $label = trim(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($request->input('label') ?: $file->getClientOriginalName()))) ?: 'document.pdf';
         $label = mb_substr($label, 0, 200);
