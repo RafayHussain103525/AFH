@@ -1,13 +1,14 @@
 @extends('layouts.app')
+@php use App\Features\Pages\Services\PageContent as PC; @endphp
 
-@section('title', "Find a Doctor — Ali Fatima Hospital Lahore")
-@section('description', "Search consultants at Ali Fatima Hospital Lahore by name or speciality. Meet the leadership, heads of department and consultants named in the hospital's public record.")
+@section('title', PC::text('doctors.meta.title'))
+@section('description', PC::text('doctors.meta.description'))
 @section('body_attrs', "")
 
 @section('content')
 <main id="main">
 <section class="page-hero">
-  
+
     <div class="wrap ph-grid">
       <div class="ph-copy">
 <nav class="crumbs" aria-label="Breadcrumb">
@@ -15,19 +16,19 @@
       <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-arrow"></use></svg>
       <span aria-current="page">Find a doctor</span>
     </nav>
-    <span class="eyebrow">Our consultants</span>
-    <h1>Find the person who will look after you.</h1>
-    <p>Search by name, speciality or department. Every profile below is drawn from Ali Fatima Hospital's own published record — the full consultant panel, including visiting faculty, is confirmed with you when you book.</p>
+    <span class="eyebrow">{{ PC::text('doctors.hero.eyebrow') }}</span>
+    <h1>{{ PC::text('doctors.hero.title') }}</h1>
+    <p>{{ PC::text('doctors.hero.text') }}</p>
     <div style="position:relative;margin-top:26px;max-width:570px">
       <div class="search-shell">
         <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-search"></use></svg>
         <label class="sr-only" for="doctor-search">Search consultants</label>
-        <input id="doctor-search" type="search" placeholder="Search by name, department or role…" autocomplete="off">
+        <input id="doctor-search" type="search" placeholder="{{ PC::text('doctors.search_placeholder') }}" autocomplete="off">
       </div>
     </div>
       </div>
     <figure class="ph-media reveal-img">
-      <x-media slug="ward-rounds" sizes="(max-width: 960px) 100vw, 46vw" alt="A consultant-led ward round" decoding="async" loading="lazy" />
+      <x-media slug="{{ PC::text('doctors.hero.media') }}" sizes="(max-width: 960px) 100vw, 46vw" alt="A consultant-led ward round" decoding="async" loading="lazy" />
     </figure>
   </div>
   </section>
@@ -44,7 +45,7 @@
 
     <div class="notice" style="margin-top:28px">
       <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-alert"></use></svg>
-      <div><b>A note on this directory.</b> AFH's own website lists the "Find a Doctor" section without populated profiles. This page therefore includes only the consultants, leaders and nursing staff named in the hospital's public record, with their published roles — no qualifications or credentials have been invented. For an appointment with any other consultant, call <a href="tel:+924235459806">042-35459806</a>.</div>
+      <div><b>A note on this directory.</b> {{ PC::text('doctors.note') }}</div>
     </div>
   </div>
 </section>
@@ -53,20 +54,20 @@
   <div class="wrap feature feature--flip">
     <div class="feature-media reveal-img">
       <div class="shot shot--tall">
-        <x-media slug="peds" sizes="(max-width: 960px) 100vw, 46vw" alt="A nurse caring for a newborn in the neonatal intensive care unit" decoding="async" loading="lazy" />
+        <x-media slug="{{ PC::text('doctors.team.media') }}" sizes="(max-width: 960px) 100vw, 46vw" alt="A nurse caring for a newborn in the neonatal intensive care unit" decoding="async" loading="lazy" />
       </div>
-      <div class="pill-stat"><b>1K+</b><span>healing hands</span></div>
+      <div class="pill-stat"><b>{{ PC::text('doctors.team.pill.value') }}</b><span>{{ PC::text('doctors.team.pill.label') }}</span></div>
     </div>
     <div class="reveal">
-      <span class="eyebrow">The team behind the consultant</span>
-      <h2>Nurses, paramedics and residents — trained here, on shift now.</h2>
-      <p class="lede">The hospital describes a highly skilled team of doctors, nurses, paramedics and support staff providing advanced diagnostic, therapeutic and surgical services across all major specialities.</p>
+      <span class="eyebrow">{{ PC::text('doctors.team.eyebrow') }}</span>
+      <h2>{{ PC::text('doctors.team.title') }}</h2>
+      <p class="lede">{{ PC::text('doctors.team.text') }}</p>
       <ul class="feature-list">
-        <li><span class="f-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-check"></use></svg></span><div><b>Nursing partnership with GIU.</b> A collaborative programme with Green International University's School of Nursing, launched with AFH's nursing leadership.</div></li>
-        <li><span class="f-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-check"></use></svg></span><div><b>Postgraduate training.</b> CPSP-recognised FCPS and MCPS programmes, advertised by the hospital.</div></li>
-        <li><span class="f-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-check"></use></svg></span><div><b>Monthly clinicopathological conference.</b> A structured academic-clinical review, published on the hospital's channel.</div></li>
+        @foreach (PC::items('doctors', 'team_points') as $p)
+          <li><span class="f-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-check"></use></svg></span><div><b>{{ $p->title }}</b> {{ $p->body }}</div></li>
+        @endforeach
       </ul>
-      <a class="btn btn--primary" href="appointments.html">Request a consultation <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-arrow"></use></svg></a>
+      <a class="btn btn--primary" href="appointments.html">{{ PC::text('doctors.team.button') }} <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-arrow"></use></svg></a>
     </div>
   </div>
 </section>

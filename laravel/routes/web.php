@@ -4,13 +4,13 @@ use App\Features\Admin\Controllers\AuthController;
 use App\Features\Admin\Controllers\DashboardController;
 use App\Features\Admin\Controllers\LeadsController;
 use App\Features\Chat\Controllers\ChatController;
-use App\Features\Content\Controllers\Admin\ContentController;
 use App\Features\Evaluation\Controllers\Admin\EvaluationController;
 use App\Features\Knowledge\Controllers\Admin\KnowledgeController;
 use App\Features\Leads\Controllers\LeadController;
 use App\Features\Media\Controllers\Admin\MediaController as AdminMediaController;
 use App\Features\Media\Controllers\MediaController;
 use App\Features\News\Controllers\Admin\NewsController;
+use App\Features\Pages\Controllers\Admin\PageAdminController;
 use App\Features\Pages\Controllers\DataScriptController;
 use App\Features\Pages\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -51,8 +51,16 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::patch('/media/{media}', [AdminMediaController::class, 'update']);
     Route::delete('/media/{media}', [AdminMediaController::class, 'destroy']);
 
-    Route::get('/content', [ContentController::class, 'index']);
-    Route::post('/content', [ContentController::class, 'update']);
+    Route::redirect('/content', '/admin/pages');
+
+    Route::get('/pages', [PageAdminController::class, 'index']);
+    Route::get('/pages/{page}', [PageAdminController::class, 'edit']);
+    Route::post('/pages/{page}/texts', [PageAdminController::class, 'updateTexts']);
+    Route::get('/pages/{page}/items/{collection}/create', [PageAdminController::class, 'createItem']);
+    Route::post('/pages/{page}/items/{collection}', [PageAdminController::class, 'storeItem']);
+    Route::get('/pages/{page}/items/{collection}/{item}/edit', [PageAdminController::class, 'editItem']);
+    Route::put('/pages/{page}/items/{collection}/{item}', [PageAdminController::class, 'updateItem']);
+    Route::delete('/pages/{page}/items/{collection}/{item}', [PageAdminController::class, 'destroyItem']);
 
     Route::get('/news', [NewsController::class, 'index']);
     Route::get('/news/create', [NewsController::class, 'create']);

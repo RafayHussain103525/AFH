@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Features\Content\Models\Content;
 use App\Features\Media\Models\Media;
 use App\Features\News\Models\NewsItem;
 use App\Models\User;
@@ -49,10 +48,8 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // ---- editable content blocks ----
-        foreach (config('afh.content') as $key => [$label, $default]) {
-            Content::firstOrCreate(['key' => $key], ['label' => $label, 'value' => $default]);
-        }
+        // ---- editable content blocks and page item lists ----
+        $this->call(PageContentSeeder::class);
 
         // ---- news cards (the three dossier stories shown on the site) ----
         if (NewsItem::count() === 0) {

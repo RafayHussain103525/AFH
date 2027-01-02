@@ -21,7 +21,7 @@
     <nav class="admin-nav" aria-label="Dashboard sections">
       <a href="/admin" class="{{ request()->is('admin') ? 'is-active' : '' }}">Overview</a>
       <a href="/admin/media" class="{{ request()->is('admin/media*') ? 'is-active' : '' }}">Media library</a>
-      <a href="/admin/content" class="{{ request()->is('admin/content*') ? 'is-active' : '' }}">Page content</a>
+      <a href="/admin/pages" class="{{ request()->is('admin/pages*') ? 'is-active' : '' }}">Website pages</a>
       <a href="/admin/news" class="{{ request()->is('admin/news*') ? 'is-active' : '' }}">News &amp; events</a>
       <a href="/admin/knowledge" class="{{ request()->is('admin/knowledge*') ? 'is-active' : '' }}">Knowledge (PDF)</a>
       <a href="/admin/leads" class="{{ request()->is('admin/leads*') ? 'is-active' : '' }}">Leads</a>

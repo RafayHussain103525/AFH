@@ -17,6 +17,17 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Merge the editable page text blocks (config/pages.php) into the flat
+        // afh.content map so Content::get() finds every default and the admin
+        // editor and seeder see one list of keys.
+        $texts = [];
+        foreach ((array) config('pages.pages', []) as $page) {
+            foreach ((array) ($page['texts'] ?? []) as $key => $meta) {
+                $texts[$key] = $meta;
+            }
+        }
+        config(['afh.content' => array_merge((array) config('afh.content', []), $texts)]);
+
         // Per-IP limits. The key is the socket address (REMOTE_ADDR); forwarding
         // headers from clients are never trusted.
         RateLimiter::for('chat', fn (Request $r) => [

@@ -144,7 +144,7 @@
       } else {
         searchBox.innerHTML = items
           .slice(0, 7)
-          .map((it) => `<a href="${it.href}">${icon("i-arrow")}<span>${it.label}</span><span class="r-kind">${it.kind}</span></a>`)
+          .map((it) => `<a href="${escHtml(it.href)}">${icon("i-arrow")}<span>${escHtml(it.label)}</span><span class="r-kind">${escHtml(it.kind)}</span></a>`)
           .join("");
       }
       searchBox.classList.add("is-open");
@@ -177,9 +177,9 @@
     specGrid.innerHTML = window.SPECIALTIES.slice(0, 8)
       .map((s, i) => `
       <a class="spec-card reveal" href="departments.html#${s.name.toLowerCase().replace(/[^a-z]+/g, "-")}" style="--d:${(i % 4) * 60}ms">
-        <span class="s-ico">${icon(s.icon)}</span>
-        <b>${s.name}</b>
-        <small>${s.blurb}</small>
+        <span class="s-ico">${icon(escHtml(s.icon))}</span>
+        <b>${escHtml(s.name)}</b>
+        <small>${escHtml(s.blurb)}</small>
         <span class="s-go">Explore ${icon("i-arrow")}</span>
       </a>`)
       .join("");
@@ -199,10 +199,9 @@
           <div class="dept-grid">
             ${g.items.map((s) => `
               <article class="dept-card" id="${s.name.toLowerCase().replace(/[^a-z]+/g, "-")}">
-                <span class="s-ico">${icon(s.icon)}</span>
-                <div><b>${s.name}</b><p>${s.blurb}</p>
-                ${s.name === "Nephrology & Dialysis" ? '<span class="tag">Dialysis unit on site</span>' : ""}
-                ${s.name === "Neurosurgery" ? '<span class="tag">Since Nov 2023</span>' : ""}</div>
+                <span class="s-ico">${icon(escHtml(s.icon))}</span>
+                <div><b>${escHtml(s.name)}</b><p>${escHtml(s.blurb)}</p>
+                ${s.tag ? `<span class="tag">${escHtml(s.tag)}</span>` : ""}</div>
               </article>`).join("")}
           </div>
         </div>`)
@@ -213,8 +212,8 @@
   if (unitGrid && window.UNITS) {
     unitGrid.innerHTML = window.UNITS.map((u) => `
       <article class="dept-card">
-        <span class="s-ico">${icon(u.icon)}</span>
-        <div><b>${u.name}</b><p>${u.desc}</p></div>
+        <span class="s-ico">${icon(escHtml(u.icon))}</span>
+        <div><b>${escHtml(u.name)}</b><p>${escHtml(u.desc)}</p></div>
       </article>`).join("");
   }
 
@@ -237,11 +236,11 @@
       doctorGrid.innerHTML = rows.length
         ? rows.map((d) => `
           <article class="doctor-card reveal is-in">
-            <div class="avatar" aria-hidden="true">${initials(d.name)}</div>
-            <b>${d.name}</b>
-            <span class="role">${d.role}</span>
-            <span class="spec">${d.dept}</span>
-            <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">${d.note}</p>
+            <div class="avatar" aria-hidden="true">${escHtml(initials(d.name))}</div>
+            <b>${escHtml(d.name)}</b>
+            <span class="role">${escHtml(d.role)}</span>
+            <span class="spec">${escHtml(d.dept)}</span>
+            <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">${escHtml(d.note)}</p>
             <div class="doc-foot">
               <span>${icon("i-stethoscope")} AFH Lahore</span>
               <a href="appointments.html?doctor=${encodeURIComponent(d.name)}">Request ${icon("i-arrow")}</a>
@@ -303,9 +302,9 @@
       <article class="story">
         <span class="quote-mark" aria-hidden="true">“</span>
         <div>
-          <span class="chip">${m.date}</span>
-          <h3 style="margin:12px 0 8px;font-size:1.08rem">${m.title}</h3>
-          <p style="font-style:normal">${m.text}</p>
+          <span class="chip">${escHtml(m.date)}</span>
+          <h3 style="margin:12px 0 8px;font-size:1.08rem">${escHtml(m.title)}</h3>
+          <p style="font-style:normal">${escHtml(m.text)}</p>
         </div>
       </article>`).join("");
 

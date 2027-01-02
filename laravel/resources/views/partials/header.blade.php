@@ -1,10 +1,11 @@
+@php use App\Features\Pages\Services\PageContent as PC; @endphp
 <div class="topbar">
   <div class="wrap topbar-inner">
     <a class="emg" href="tel:1122"><span class="dot" aria-hidden="true"></span> Emergency, 24/7 — call 1122</a>
     <div class="topbar-right">
-      <a class="topbar-link" href="tel:+924235459806"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-phone"></use></svg> 042-35459806</a>
+      <a class="topbar-link" href="tel:{{ PC::text('site.phone_href') }}"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-phone"></use></svg> {{ PC::text('site.phone') }}</a>
       <span class="sep hide-sm" aria-hidden="true"></span>
-      <a class="topbar-link hide-sm" href="mailto:info@afh.org.pk"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-doc"></use></svg> info@afh.org.pk</a>
+      <a class="topbar-link hide-sm" href="mailto:{{ PC::text('site.email') }}"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-doc"></use></svg> {{ PC::text('site.email') }}</a>
       <span class="sep hide-sm" aria-hidden="true"></span>
       <a class="topbar-link" href="contact.html"@if(($current ?? "") === "contact") aria-current="page"@endif><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-pin"></use></svg> Raiwind Road, Lahore</a>
     </div>
@@ -32,7 +33,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn--ghost btn--icon" href="tel:+924235459806" aria-label="Call the hospital"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-phone"></use></svg></a>
+      <a class="btn btn--ghost btn--icon" href="tel:{{ PC::text('site.phone_href') }}" aria-label="Call the hospital"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=2#i-phone"></use></svg></a>
       <a class="btn btn--primary" href="appointments.html"@if(($current ?? "") === "appointments") aria-current="page"@endif>Book an appointment</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
     </div>
